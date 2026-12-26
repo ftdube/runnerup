@@ -104,7 +104,7 @@ public class FileSynchronizer extends DefaultSynchronizer {
   @ColorRes
   @Override
   public int getColorId() {
-    return R.color.colorPrimary;
+    return R.color.md_theme_primaryContainer;
   }
 
   public static String contentValuesToAuthConfig(ContentValues config) {

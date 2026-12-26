@@ -27,8 +27,8 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
-import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.mapbox.common.MapboxOptions;
 import com.mapbox.geojson.Point;
 import com.mapbox.maps.CameraOptions;
@@ -334,7 +334,7 @@ public class MapWrapper implements Constants {
           for (RouteMarker m : route.markers) {
             if (m.point.equals(pointAnnotation.getPoint())) {
               // Show a dialog with its info.
-              new AlertDialog.Builder(context)
+              new MaterialAlertDialogBuilder(context)
                   .setMessage(m.popupInfo)
                   .setPositiveButton(android.R.string.ok, null)
                   .show();

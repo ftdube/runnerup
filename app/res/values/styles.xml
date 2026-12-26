@@ -16,10 +16,44 @@
   -->
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme" parent="Theme.AppCompat">
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorAccent">@color/colorAccent</item>
+    <style name="AppTheme" parent="Theme.Material3.Dark">
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/md_theme_primaryInverse</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md_theme_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_onTertiaryContainer</item>
+        <item name="colorError">@color/md_theme_error</item>
+        <item name="colorOnError">@color/md_theme_onError</item>
+        <item name="colorErrorContainer">@color/md_theme_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/md_theme_onErrorContainer</item>
+        <item name="colorSurface">@color/md_theme_surface</item>
+        <item name="colorOnSurface">@color/md_theme_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/md_theme_surfaceInverse</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_onSurfaceInverse</item>
+        <item name="colorSurfaceBright">@color/md_theme_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/md_theme_surfaceDim</item>
+        <item name="colorSurfaceContainerLowest">@color/md_theme_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_theme_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/md_theme_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
+        <item name="colorOutline">@color/md_theme_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_outlineVariant</item>
+        <item name="colorOnBackground">@color/md_theme_onSurface</item>
+        <item name="android:colorBackground">@color/md_theme_surface</item>
+
+        <item name="actionBarStyle">@style/Widget.RunnerUp.ActionBar</item>
+        <item name="toolbarStyle">@style/Widget.RunnerUp.Toolbar</item>
     </style>
 
     <style name="AppTheme.NoActionBar" parent="AppTheme">
@@ -29,10 +63,45 @@
 
     <style name="MainLayoutTheme" parent="AppTheme.NoActionBar" />
 
-    <style name="ButtonText" parent="Widget.AppCompat.Button.Colored">
-        <item name="android:textColor">@color/btn_text_color</item>
-        <item name="android:layout_margin">3dp</item>
-        <item name="android:textSize">20sp</item>
+    <!-- App bars keep the RunnerUp navy, Material 3 uses the surface colour by default -->
+    <style name="Widget.RunnerUp.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <style name="Widget.RunnerUp.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextColor">?attr/colorOnPrimaryContainer</item>
+    </style>
+
+    <style name="Widget.RunnerUp.TabLayout" parent="Widget.Material3.TabLayout">
+        <item name="android:background">?attr/colorPrimaryContainer</item>
+        <item name="tabTextColor">?attr/colorOnPrimaryContainer</item>
+        <item name="tabSelectedTextColor">?attr/colorOnPrimaryContainer</item>
+        <item name="tabIndicatorColor">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Filled button: the main action, like Save or Connect -->
+    <style name="Widget.RunnerUp.Button" parent="Widget.Material3.Button">
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">24dp</item>
+    </style>
+
+    <!-- Tonal button: secondary actions -->
+    <style name="Widget.RunnerUp.Button.Tonal">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Material3.Button.TonalButton</item>
+    </style>
+
+    <!-- Destructive button: Stop, Discard, Delete, Disconnect -->
+    <style name="Widget.RunnerUp.Button.Destructive">
+        <item name="android:textColor">@color/button_destructive_foreground</item>
+        <item name="backgroundTint">@color/button_destructive_background</item>
+        <item name="iconTint">@color/button_destructive_foreground</item>
     </style>
 
     <style name="RunHeader" parent="android:Widget.TextView">
@@ -65,28 +134,28 @@
     <style name="AppBarStatisticsText">
         <item name="fontFamily" tools:ignore="NewApi">@string/fontFamily_medium</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
     </style>
 
     <style name="ListItem">
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/colorText</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <style name="ListDescription">
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/colorTextSecondary</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <style name="ListCategoryHeading">
         <item name="fontFamily" tools:ignore="NewApi">@string/fontFamily_medium</item>
-        <item name="android:textColor">@color/colorAccent</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
         <item name="android:textSize">14sp</item>
     </style>
 
     <style name="StatusText">
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/colorText</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
 </resources>

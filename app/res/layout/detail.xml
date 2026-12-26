@@ -27,7 +27,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:background="@color/colorPrimary"
+        android:background="?attr/colorPrimaryContainer"
         android:elevation="4dp"
         android:orientation="vertical"
         tools:ignore="UnusedAttribute">
@@ -59,7 +59,7 @@
             <View
                 android:layout_width="1dp"
                 android:layout_height="16dp"
-                android:background="@android:color/white" />
+                android:background="?attr/colorOnPrimaryContainer" />
 
             <TextView
                 android:id="@+id/activity_time"
@@ -74,7 +74,7 @@
                 android:id="@+id/activity_pace_separator"
                 android:layout_width="1dp"
                 android:layout_height="16dp"
-                android:background="@android:color/white"
+                android:background="?attr/colorOnPrimaryContainer"
                 android:gravity="center" />
 
             <TextView
@@ -97,6 +97,7 @@
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/detail_tabs"
+            style="@style/Widget.RunnerUp.TabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
@@ -230,37 +231,32 @@
 
         <Button
             android:id="@+id/resume_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/btn_blue"
-            android:drawableEnd="@drawable/ic_av_play_arrow"
-            android:drawablePadding="-32dp"
-            android:text="@string/Resume" />
+            android:text="@string/Resume"
+            runnerup:icon="@drawable/ic_av_play_arrow" />
 
         <Button
             android:id="@+id/upload_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/btn_blue"
             android:singleLine="false"
             android:text="@string/Upload" />
 
         <Button
             android:id="@+id/save_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/btn_green"
             android:text="@string/Save" />
 
         <Button
             android:id="@+id/discard_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Destructive"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/btn_red"
             android:text="@string/Discard" />
     </LinearLayout>
 

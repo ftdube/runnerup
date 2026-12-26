@@ -21,7 +21,6 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.view.MenuHost;
 import androidx.core.view.MenuProvider;
 import androidx.preference.Preference;
@@ -29,6 +28,7 @@ import androidx.preference.Preference.OnPreferenceClickListener;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,7 +76,7 @@ public class AudioCueSettingsFragment extends PreferenceFragmentCompat {
         // illegal names could previously be created, raised exceptions
         Log.d(getClass().getName(), "Audio cue name contains illegal characters: " + optionName);
         settingsName = optionName;
-        new AlertDialog.Builder(requireContext())
+        new MaterialAlertDialogBuilder(requireContext())
             .setMessage(org.runnerup.common.R.string.Delete_audio_cue)
             .setPositiveButton(
                 org.runnerup.common.R.string.Yes,
@@ -182,7 +182,7 @@ public class AudioCueSettingsFragment extends PreferenceFragmentCompat {
               createNewAudioSchemeDialog();
               return true;
             }
-            new AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                 .setMessage(org.runnerup.common.R.string.Delete_audio_cue)
                 .setPositiveButton(
                     org.runnerup.common.R.string.Yes,
@@ -342,7 +342,7 @@ public class AudioCueSettingsFragment extends PreferenceFragmentCompat {
     editText.setMinimumHeight(48);
     editText.setMinimumWidth(48);
 
-    new AlertDialog.Builder(requireContext())
+    new MaterialAlertDialogBuilder(requireContext())
         .setTitle(org.runnerup.common.R.string.Create_new_audio_cue_scheme)
         // Get the layout inflater
         .setView(editText)
@@ -368,7 +368,7 @@ public class AudioCueSettingsFragment extends PreferenceFragmentCompat {
   }
 
   private void CreateNewNoTtsAvailableDialog() {
-    new AlertDialog.Builder(requireContext())
+    new MaterialAlertDialogBuilder(requireContext())
         .setTitle(org.runnerup.common.R.string.tts_not_available_title)
         .setMessage(org.runnerup.common.R.string.tts_not_available)
         .setPositiveButton(org.runnerup.common.R.string.OK, null)

@@ -35,20 +35,18 @@
 
             <Button
                 android:id="@+id/add_step_button"
-                style="@style/ButtonText"
+                style="@style/Widget.RunnerUp.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/btn_blue"
                 android:text="@string/Add_step" />
 
             <Button
                 android:id="@+id/add_repeat_button"
-                style="@style/ButtonText"
+                style="@style/Widget.RunnerUp.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/btn_blue"
                 android:text="@string/Add_repeat" />
         </TableRow>
 
@@ -58,29 +56,26 @@
 
             <Button
                 android:id="@+id/workout_save_button"
-                style="@style/ButtonText"
+                style="@style/Widget.RunnerUp.Button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/btn_green"
                 android:text="@string/Save" />
 
             <Button
                 android:id="@+id/workout_discard_button"
-                style="@style/ButtonText"
+                style="@style/Widget.RunnerUp.Button.Destructive"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/btn_red"
                 android:text="@string/Discard" />
 
             <Button
                 android:id="@+id/workout_rename_button"
-                style="@style/ButtonText"
+                style="@style/Widget.RunnerUp.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/btn_blue"
                 android:text="@string/Rename" />
         </TableRow>
     </TableLayout>

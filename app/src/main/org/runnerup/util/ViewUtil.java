@@ -17,15 +17,29 @@
 
 package org.runnerup.util;
 
+import android.content.res.ColorStateList;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.annotation.AttrRes;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.MaterialColors;
 
 public class ViewUtil {
+  /** Set the background and content (text and icon) colors of a button from theme attributes. */
+  public static void setButtonColors(
+      @NonNull MaterialButton button, @AttrRes int backgroundAttr, @AttrRes int contentAttr) {
+    ColorStateList content = ColorStateList.valueOf(MaterialColors.getColor(button, contentAttr));
+    button.setBackgroundTintList(
+        ColorStateList.valueOf(MaterialColors.getColor(button, backgroundAttr)));
+    button.setTextColor(content);
+    button.setIconTint(content);
+  }
+
   public static void Insets(View rootView, boolean marginLayout) {
     ViewCompat.setOnApplyWindowInsetsListener(
         rootView,

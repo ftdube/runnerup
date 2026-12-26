@@ -32,6 +32,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import androidx.preference.DialogPreference;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import org.runnerup.R;
 import org.runnerup.util.GoogleApiHelper;
 
@@ -86,7 +87,7 @@ public class AboutPreference extends DialogPreference {
       wv.loadUrl("file:///android_asset/about.html");
 
       AlertDialog.Builder builder =
-          new AlertDialog.Builder(requireContext())
+          new MaterialAlertDialogBuilder(requireContext())
               .setView(view)
               .setNegativeButton(
                   org.runnerup.common.R.string.OK,
