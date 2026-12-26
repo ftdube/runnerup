@@ -36,10 +36,10 @@ import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.Locale;
 import java.util.Vector;
 import org.runnerup.R;
@@ -313,7 +313,7 @@ public class HRZonesActivity extends AppCompatActivity implements Constants {
   }
 
   private void clearHRSettings() {
-    new AlertDialog.Builder(this)
+    new MaterialAlertDialogBuilder(this)
         .setTitle(org.runnerup.common.R.string.Clear_heart_rate_zone_settings)
         .setMessage(org.runnerup.common.R.string.Are_you_sure)
         .setPositiveButton(

@@ -44,7 +44,6 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.BaseAdapter;
-import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -54,11 +53,11 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.preference.PreferenceManager;
+import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -93,8 +92,8 @@ public class RunActivity extends AppCompatActivity implements TickListener {
           new ActivityResultContracts.StartActivityForResult(),
           result -> handleActivityResult(1, result.getResultCode(), result.getData()));
 
-  private Button pauseButton = null;
-  private Button newLapButton = null;
+  private MaterialButton pauseButton = null;
+  private MaterialButton newLapButton = null;
   private TextView activityTime = null;
   private TextView activityDistance = null;
   private TextView activityPace = null;
@@ -146,7 +145,7 @@ public class RunActivity extends AppCompatActivity implements TickListener {
     TextView velocity = findViewById(R.id.velocity_label);
     velocity.setText(formatter.formatVelocityLabel());
 
-    final Button stopButton = findViewById(R.id.stop_button);
+    final MaterialButton stopButton = findViewById(R.id.stop_button);
     stopButton.setOnClickListener(stopButtonClick);
     pauseButton = findViewById(R.id.pause_button);
     pauseButton.setOnClickListener(pauseButtonClick);
@@ -183,7 +182,7 @@ public class RunActivity extends AppCompatActivity implements TickListener {
         prefs.getBoolean(res.getString(R.string.pref_keep_screen_on), false);
     buttonsLocked = lockButtons && showOnLockScreen;
     if (buttonsLocked) {
-      stopButton.setBackground(AppCompatResources.getDrawable(this, R.drawable.btn_gray));
+      setStopButtonLocked(stopButton, true);
     }
 
     if (!prefs.getBoolean(res.getString(R.string.pref_bt_debug), false)) {
@@ -204,9 +203,9 @@ public class RunActivity extends AppCompatActivity implements TickListener {
             if (mTapArray[mTapIndex] != 0 && time - mTapArray[mTapIndex] < maxTapTime) {
               buttonsLocked = !buttonsLocked;
               if (buttonsLocked) {
-                stopButton.setBackground(AppCompatResources.getDrawable(this, R.drawable.btn_gray));
+                setStopButtonLocked(stopButton, true);
               } else {
-                stopButton.setBackground(AppCompatResources.getDrawable(this, R.drawable.btn_red));
+                setStopButtonLocked(stopButton, false);
               }
               Arrays.fill(mTapArray, 0);
               // set index so next tap is not message
@@ -419,17 +418,36 @@ public class RunActivity extends AppCompatActivity implements TickListener {
     }
   }
 
+  private static void setStopButtonLocked(MaterialButton stopButton, boolean locked) {
+    // The button is not disabled when locked: tapping it shows how to unlock
+    if (locked) {
+      ViewUtil.setButtonColors(
+          stopButton,
+          com.google.android.material.R.attr.colorSurfaceContainerHighest,
+          com.google.android.material.R.attr.colorOnSurfaceVariant);
+    } else {
+      ViewUtil.setButtonColors(
+          stopButton,
+          com.google.android.material.R.attr.colorErrorContainer,
+          com.google.android.material.R.attr.colorOnErrorContainer);
+    }
+  }
+
   private void setPauseButtonEnabled(boolean enabled) {
     if (enabled) {
       pauseButton.setText(org.runnerup.common.R.string.Pause);
-      pauseButton.setBackground(AppCompatResources.getDrawable(this, R.drawable.btn_blue));
-      pauseButton.setCompoundDrawablesWithIntrinsicBounds(
-          0, 0, org.runnerup.common.R.drawable.ic_av_pause, 0);
+      ViewUtil.setButtonColors(
+          pauseButton,
+          com.google.android.material.R.attr.colorSecondaryContainer,
+          com.google.android.material.R.attr.colorOnSecondaryContainer);
+      pauseButton.setIconResource(org.runnerup.common.R.drawable.ic_av_pause);
     } else {
       pauseButton.setText(org.runnerup.common.R.string.Resume);
-      pauseButton.setBackground(AppCompatResources.getDrawable(this, R.drawable.btn_green));
-      pauseButton.setCompoundDrawablesWithIntrinsicBounds(
-          0, 0, org.runnerup.common.R.drawable.ic_av_play_arrow, 0);
+      ViewUtil.setButtonColors(
+          pauseButton,
+          androidx.appcompat.R.attr.colorPrimary,
+          com.google.android.material.R.attr.colorOnPrimary);
+      pauseButton.setIconResource(org.runnerup.common.R.drawable.ic_av_play_arrow);
     }
   }
 

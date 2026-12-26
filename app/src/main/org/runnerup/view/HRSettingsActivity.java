@@ -64,6 +64,7 @@ import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
 import com.github.mikephil.charting.formatter.IAxisValueFormatter;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -324,7 +325,7 @@ public class HRSettingsActivity extends AppCompatActivity implements HRClient {
   }
 
   private void clearHRSettings() {
-    new AlertDialog.Builder(this)
+    new MaterialAlertDialogBuilder(this)
         .setTitle(org.runnerup.common.R.string.Clear_HR_settings)
         .setMessage(org.runnerup.common.R.string.Are_you_sure)
         .setPositiveButton(org.runnerup.common.R.string.OK, (dialog, which) -> doClear())
@@ -384,7 +385,7 @@ public class HRSettingsActivity extends AppCompatActivity implements HRClient {
   private void notSupported() {
     DialogInterface.OnClickListener listener = (dialog, which) -> dialog.dismiss();
 
-    new AlertDialog.Builder(this)
+    new MaterialAlertDialogBuilder(this)
         .setTitle(org.runnerup.common.R.string.Heart_rate_monitor_is_not_supported_for_your_device)
         .setNegativeButton(org.runnerup.common.R.string.Cancel, listener)
         .show();
@@ -479,7 +480,7 @@ public class HRSettingsActivity extends AppCompatActivity implements HRClient {
     }
 
     hrProvider = null;
-    new AlertDialog.Builder(this)
+    new MaterialAlertDialogBuilder(this)
         .setTitle(org.runnerup.common.R.string.Select_type_of_Bluetooth_device)
         .setPositiveButton(
             org.runnerup.common.R.string.OK,
@@ -543,7 +544,7 @@ public class HRSettingsActivity extends AppCompatActivity implements HRClient {
     requestPerms.toArray(permissions);
 
     AlertDialog.Builder builder =
-        new AlertDialog.Builder(HRSettingsActivity.this)
+        new MaterialAlertDialogBuilder(HRSettingsActivity.this)
             .setTitle(org.runnerup.common.R.string.Bluetooth_permission_required)
             .setMessage(getString(org.runnerup.common.R.string.Request_permission_text))
             .setNegativeButton(
@@ -589,7 +590,7 @@ public class HRSettingsActivity extends AppCompatActivity implements HRClient {
     hrProvider.startScan();
 
     AlertDialog.Builder builder =
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
             .setTitle(org.runnerup.common.R.string.Scanning)
             .setPositiveButton(
                 org.runnerup.common.R.string.Connect,

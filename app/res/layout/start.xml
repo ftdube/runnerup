@@ -27,7 +27,7 @@
         android:id="@+id/start_actionbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorPrimary"
+        android:background="?attr/colorPrimaryContainer"
         android:elevation="4dp"
         tools:ignore="UnusedAttribute">
 
@@ -50,6 +50,7 @@
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/start_tabs"
+            style="@style/Widget.RunnerUp.TabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
@@ -73,7 +74,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="#424242"
+            android:background="?attr/colorSurfaceContainerHigh"
             android:clickable="true"
             android:focusable="true"
             android:orientation="vertical"
@@ -189,7 +190,7 @@
 
             <Button
                 android:id="@+id/gps_enable_button"
-                style="@style/Widget.AppCompat.Button.Borderless.Colored"
+                style="?attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"

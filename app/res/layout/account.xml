@@ -69,45 +69,41 @@
 
     <Button
         android:id="@+id/disconnect_account_button"
-        style="@style/ButtonText"
+        style="@style/Widget.RunnerUp.Button.Destructive"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:layout_above="@id/account_upload_button"
-        android:background="@drawable/btn_red"
         android:minWidth="48dp"
         android:minHeight="48dp"
         android:text="@string/Disconnect" />
 
     <Button
         android:id="@+id/account_upload_button"
-        style="@style/ButtonText"
+        style="@style/Widget.RunnerUp.Button.Tonal"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:layout_above="@id/account_download_button"
-        android:background="@drawable/btn_blue"
         android:minWidth="48dp"
         android:minHeight="48dp"
         android:text="@string/Upload" />
 
     <Button
         android:id="@+id/account_download_button"
-        style="@style/ButtonText"
+        style="@style/Widget.RunnerUp.Button.Tonal"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:layout_above="@id/ok_account_button"
         android:layout_alignParentBottom="false"
-        android:background="@drawable/btn_blue"
         android:minWidth="48dp"
         android:minHeight="48dp"
         android:text="@string/Download" />
 
     <Button
         android:id="@+id/ok_account_button"
-        style="@style/ButtonText"
+        style="@style/Widget.RunnerUp.Button"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/btn_green"
         android:minWidth="48dp"
         android:minHeight="48dp"
         android:text="@string/OK" />

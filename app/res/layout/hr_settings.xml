@@ -100,20 +100,18 @@
 
     <Button
         android:id="@+id/scan_button"
-        style="@style/ButtonText"
+        style="@style/Widget.RunnerUp.Button.Tonal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_above="@id/connect_button"
-        android:background="@drawable/btn_blue"
         android:text="@string/Scan" />
 
     <Button
         android:id="@+id/connect_button"
-        style="@style/ButtonText"
+        style="@style/Widget.RunnerUp.Button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/btn_green"
         android:text="@string/Connect" />
 
 </RelativeLayout>

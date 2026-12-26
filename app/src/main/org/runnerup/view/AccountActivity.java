@@ -45,11 +45,11 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.view.WindowCompat;
 import androidx.preference.PreferenceManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import org.runnerup.R;
 import org.runnerup.common.util.Constants;
@@ -281,7 +281,7 @@ public class AccountActivity extends AppCompatActivity implements Constants {
       new OnClickListener() {
         @Override
         public void onClick(View v) {
-          new AlertDialog.Builder(AccountActivity.this)
+          new MaterialAlertDialogBuilder(AccountActivity.this)
               .setTitle(org.runnerup.common.R.string.Clear_uploads)
               .setMessage(org.runnerup.common.R.string.Clear_uploads_from_phone)
               .setPositiveButton(
@@ -388,7 +388,7 @@ public class AccountActivity extends AppCompatActivity implements Constants {
             getString(org.runnerup.common.R.string.Clear_uploads_from_phone)
           };
           final boolean[] selected = {true};
-          new AlertDialog.Builder(AccountActivity.this)
+          new MaterialAlertDialogBuilder(AccountActivity.this)
               .setTitle(org.runnerup.common.R.string.Disconnect_account)
               .setPositiveButton(
                   org.runnerup.common.R.string.OK,

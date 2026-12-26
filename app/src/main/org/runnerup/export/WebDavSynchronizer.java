@@ -91,7 +91,7 @@ public class WebDavSynchronizer extends DefaultSynchronizer {
   @ColorRes
   @Override
   public int getColorId() {
-    return R.color.colorPrimary;
+    return R.color.md_theme_primaryContainer;
   }
 
   @Override

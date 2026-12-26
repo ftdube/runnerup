@@ -67,6 +67,7 @@
 
         <Button
             android:id="@+id/upload_account_set_all"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -75,6 +76,7 @@
 
         <Button
             android:id="@+id/upload_account_clear_all"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -92,18 +94,16 @@
 
         <Button
             android:id="@+id/upload_account_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/btn_blue"
             android:text="@string/Upload" />
 
         <Button
             android:id="@+id/upload_account_download_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/btn_blue"
             android:text="@string/Download" />
     </LinearLayout>
 

@@ -46,6 +46,7 @@ import androidx.collection.LongSparseArray;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -446,7 +447,7 @@ public class SyncManager {
       rowUrl.setVisibility(View.GONE);
     }
 
-    new AlertDialog.Builder(mActivity)
+    new MaterialAlertDialogBuilder(mActivity)
         .setTitle(sync.getName())
 
         // Inflate and set the layout for the dialog
@@ -534,7 +535,7 @@ public class SyncManager {
     }
 
     AlertDialog.Builder builder =
-        new AlertDialog.Builder(mActivity)
+        new MaterialAlertDialogBuilder(mActivity)
             .setTitle(sync.getName())
 
             // Inflate and set the layout for the dialog

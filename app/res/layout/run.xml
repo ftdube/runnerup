@@ -15,6 +15,7 @@
   ~  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/start_view"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
@@ -260,27 +261,25 @@
         android:layout_height="wrap_content"
         android:layout_above="@id/run_table_row2">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/new_lap_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/btn_blue"
-            android:drawableEnd="@drawable/ic_av_newlap"
-            android:drawablePadding="-32dp"
-            android:text="@string/Lap" />
+            android:text="@string/Lap"
+            android:textSize="20sp"
+            app:icon="@drawable/ic_av_newlap" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/pause_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/btn_blue"
-            android:drawableEnd="@drawable/ic_av_pause"
-            android:drawablePadding="-32dp"
-            android:text="@string/Pause" />
+            android:text="@string/Pause"
+            android:textSize="20sp"
+            app:icon="@drawable/ic_av_pause" />
     </TableRow>
 
     <TableRow
@@ -289,16 +288,15 @@
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/stop_button"
-            style="@style/ButtonText"
+            style="@style/Widget.RunnerUp.Button.Destructive"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/btn_red"
-            android:drawableEnd="@drawable/ic_av_stop"
-            android:drawablePadding="-32dp"
-            android:text="@string/Stop" />
+            android:text="@string/Stop"
+            android:textSize="20sp"
+            app:icon="@drawable/ic_av_stop" />
     </TableRow>
 
 </RelativeLayout>

@@ -36,8 +36,8 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.SpinnerAdapter;
 import android.widget.TimePicker;
-import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -156,7 +156,7 @@ public class SpinnerPresenter {
           final LinearLayout layout = createLayout(context);
           layout.addView(edit);
 
-          new AlertDialog.Builder(context)
+          new MaterialAlertDialogBuilder(context)
               .setTitle(mLabel)
               .setView(layout)
               .setPositiveButton(
@@ -250,7 +250,7 @@ public class SpinnerPresenter {
           final LinearLayout layout = createLayout(context);
           layout.addView(datePicker);
 
-          new AlertDialog.Builder(context)
+          new MaterialAlertDialogBuilder(context)
               .setTitle(mLabel)
               .setView(layout)
               .setPositiveButton(
@@ -301,7 +301,7 @@ public class SpinnerPresenter {
           final LinearLayout layout = createLayout(context);
           layout.addView(timePicker);
 
-          new AlertDialog.Builder(context)
+          new MaterialAlertDialogBuilder(context)
               .setTitle(mLabel)
               .setView(layout)
               .setPositiveButton(
@@ -347,7 +347,7 @@ public class SpinnerPresenter {
           final LinearLayout layout = createLayout(context);
           layout.addView(picker);
 
-          new AlertDialog.Builder(context)
+          new MaterialAlertDialogBuilder(context)
               .setTitle(mLabel)
               .setView(layout)
               .setPositiveButton(
@@ -391,7 +391,7 @@ public class SpinnerPresenter {
           final LinearLayout layout = createLayout(context);
           layout.addView(distancePicker);
 
-          new AlertDialog.Builder(context)
+          new MaterialAlertDialogBuilder(context)
               .setTitle(mLabel)
               .setView(layout)
               .setPositiveButton(
@@ -436,7 +436,7 @@ public class SpinnerPresenter {
           final LinearLayout layout = createLayout(context);
           layout.addView(numberPicker);
 
-          new AlertDialog.Builder(context)
+          new MaterialAlertDialogBuilder(context)
               .setTitle(mLabel)
               .setView(layout)
               .setPositiveButton(

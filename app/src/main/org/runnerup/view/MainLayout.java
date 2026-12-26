@@ -53,6 +53,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
 import androidx.viewpager2.widget.ViewPager2;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import java.io.File;
@@ -399,7 +400,7 @@ public class MainLayout extends AppCompatActivity {
     View view = inflater.inflate(R.layout.whatsnew, null);
     WebView wv = view.findViewById(R.id.web_view1);
     AlertDialog.Builder builder =
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
             .setTitle(org.runnerup.common.R.string.Whats_new)
             .setView(view)
             .setNegativeButton(

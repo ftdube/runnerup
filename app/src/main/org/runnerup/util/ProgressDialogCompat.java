@@ -13,6 +13,8 @@ public final class ProgressDialogCompat {
   public ProgressDialogCompat(Context context) {
     progressBar = new ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal);
     progressBar.setIndeterminate(true);
+    // Not MaterialAlertDialogBuilder: Tracker creates this with the application context.
+    // The Material builder throws if that context has no Material theme.
     dialog = new AlertDialog.Builder(context).setView(progressBar).create();
   }
 
