@@ -234,7 +234,8 @@ public class RepeatStep extends Step {
 
   @Override
   Step getNextStep() {
-    if (currentStep >= steps.size()) return null;
+    // Without rounds left (as for repeat 0), the steps are passed without being run
+    if (currentStep >= steps.size() || currentRepeat >= repeatCount) return null;
 
     Step next = steps.get(currentStep).getNextStep();
     if (next == null) next = getFirstStep(currentStep + 1);

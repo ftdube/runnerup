@@ -104,6 +104,16 @@ public class WorkoutNextStepTest {
   }
 
   @Test
+  public void emptyRepeatAsFirstStepDoesNotAnnounceItsOwnSteps() {
+    Step last = step(Intensity.COOLDOWN);
+    start(repeat(0, step(Intensity.ACTIVE), step(Intensity.RESTING)), last);
+    assertSame(last, workout.getNextStep());
+
+    workout.onTick();
+    assertSame(last, workout.getCurrentStep());
+  }
+
+  @Test
   public void currentRepeatStepIsTheInnermost() {
     RepeatStep inner = repeat(3, step(Intensity.ACTIVE));
     RepeatStep outer = repeat(2, step(Intensity.WARMUP), inner);
