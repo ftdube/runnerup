@@ -252,6 +252,9 @@ public class TrackerWear extends DefaultTrackerComponent
     Log.d(getName(), "setTrackerState(" + val + ")");
     Bundle b = new Bundle();
     b.putInt(Wear.TrackerState.STATE, val.getValue());
+    if (val == TrackerState.STOPPED) {
+      WearLiveData.putTotals(b, tracker.getWorkout(), formatter);
+    }
     setData(Wear.Path.TRACKER_STATE, b);
   }
 
@@ -275,7 +278,8 @@ public class TrackerWear extends DefaultTrackerComponent
         setTrackerState(TrackerState.STARTED);
         break;
       case DB.LOCATION.TYPE_PAUSE:
-        setTrackerState(TrackerState.PAUSED);
+        // Also received when the tracker is stopped, do not replace that state (and the totals)
+        if (tracker.getState() != TrackerState.STOPPED) setTrackerState(TrackerState.PAUSED);
       case DB.LOCATION.TYPE_END:
         break;
     }
@@ -345,6 +349,7 @@ public class TrackerWear extends DefaultTrackerComponent
     }
 
     if (lastCreatedWorkoutEvent != null) {
+      WearLiveData.update(lastCreatedWorkoutEvent, tracker.getWorkout(), formatter);
       Wearable.MessageApi.sendMessage(
           mGoogleApiClient,
           wearNode,

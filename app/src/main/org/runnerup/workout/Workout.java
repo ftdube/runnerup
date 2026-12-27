@@ -616,6 +616,28 @@ public class Workout implements WorkoutComponent, WorkoutInfo {
     return null;
   }
 
+  /**
+   * @return the innermost repeat step that is running the current step, null if there is none
+   */
+  public RepeatStep getCurrentRepeatStep() {
+    if (currentStepNo >= 0 && currentStepNo < steps.size())
+      return steps.get(currentStepNo).getCurrentRepeatStep();
+    return null;
+  }
+
+  /**
+   * @return the step that will run after the current step, null if it is the last
+   */
+  public Step getNextStep() {
+    if (currentStepNo < 0 || currentStepNo >= steps.size()) return null;
+
+    Step next = steps.get(currentStepNo).getNextStep();
+    for (int i = currentStepNo + 1; next == null && i < steps.size(); i++) {
+      next = steps.get(i).getFirstStep();
+    }
+    return next;
+  }
+
   public void registerWorkoutStepListener(WorkoutStepListener listener) {
     stepListeners.add(listener);
   }
