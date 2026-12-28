@@ -106,6 +106,11 @@ public class PauseStep extends Step {
   }
 
   @Override
+  public double getPlannedDuration() {
+    return saveDurationValue;
+  }
+
+  @Override
   public boolean isPauseStep() {
     return true;
   }

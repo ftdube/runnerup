@@ -213,6 +213,37 @@ public class RepeatStep extends Step {
   }
 
   @Override
+  public RepeatStep getCurrentRepeatStep() {
+    if (currentStep >= steps.size()) return null;
+    RepeatStep inner = steps.get(currentStep).getCurrentRepeatStep();
+    return inner != null ? inner : this;
+  }
+
+  @Override
+  Step getFirstStep() {
+    return repeatCount > 0 ? getFirstStep(0) : null;
+  }
+
+  private Step getFirstStep(int fromIndex) {
+    for (int i = fromIndex; i < steps.size(); i++) {
+      Step first = steps.get(i).getFirstStep();
+      if (first != null) return first;
+    }
+    return null;
+  }
+
+  @Override
+  Step getNextStep() {
+    // Without rounds left (as for repeat 0), the steps are passed without being run
+    if (currentStep >= steps.size() || currentRepeat >= repeatCount) return null;
+
+    Step next = steps.get(currentStep).getNextStep();
+    if (next == null) next = getFirstStep(currentStep + 1);
+    if (next == null && currentRepeat + 1 < repeatCount) next = getFirstStep(0);
+    return next;
+  }
+
+  @Override
   public boolean isLastStep() {
     if (currentRepeat + 1 < repeatCount) {
       return false;

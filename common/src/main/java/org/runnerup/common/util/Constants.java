@@ -269,6 +269,24 @@ public interface Constants {
       String PAUSE_STEP = "PAUSE_STEP"; // Stored in HEADERS
       String SCROLL = "SCROLL"; // Stored in HEADERS
       String COUNTDOWN = "COUNTDOWN"; // Stored in DATA
+
+      /*
+       * Live values, stored in the workout event next to DATA.
+       * A key is absent when there is no value, a value is never sent as 0 to mean unknown.
+       */
+      String STEP_TYPE = "STEP_TYPE"; // int, DB.INTENSITY
+      String STEP_REPEAT = "STEP_REPEAT"; // int, 1-based, only for steps in a repeat
+      String STEP_REPEAT_COUNT = "STEP_REPEAT_COUNT"; // int, only for steps in a repeat
+      String STEP_REMAINING = "STEP_REMAINING"; // Formatted, absent for "until press"
+      String STEP_PROGRESS = "STEP_PROGRESS"; // float 0-1, absent for "until press"
+      String NEXT_STEP_TYPE = "NEXT_STEP_TYPE"; // int, DB.INTENSITY, absent in the last step
+      String NEXT_STEP_AMOUNT = "NEXT_STEP_AMOUNT"; // Formatted, absent for "until press"
+      String HEART_RATE = "HEART_RATE"; // int, bpm
+      String CURRENT_PACE = "CURRENT_PACE"; // Formatted
+
+      /* Final totals, stored in TRACKER_STATE when the state is STOPPED */
+      String TOTAL_DISTANCE = "TOTAL_DISTANCE"; // Formatted
+      String TOTAL_TIME = "TOTAL_TIME"; // Formatted
     }
 
     interface TrackerState {

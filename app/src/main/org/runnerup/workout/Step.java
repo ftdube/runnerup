@@ -455,6 +455,34 @@ public class Step implements TickComponent {
     return this;
   }
 
+  /**
+   * @return the innermost repeat step that is running the current step, null if there is none
+   */
+  public RepeatStep getCurrentRepeatStep() {
+    return null;
+  }
+
+  /**
+   * @return the first step that will run when this step is started, null if nothing will run
+   */
+  Step getFirstStep() {
+    return this;
+  }
+
+  /**
+   * @return the step that will run after the current step within this step, null if there is none
+   */
+  Step getNextStep() {
+    return null;
+  }
+
+  /**
+   * @return the duration as planned, also when durationValue is adjusted while the step is running
+   */
+  public double getPlannedDuration() {
+    return durationValue;
+  }
+
   public int getRepeatCount() {
     return 0;
   }
