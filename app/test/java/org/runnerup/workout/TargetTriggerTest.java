@@ -77,8 +77,8 @@ public class TargetTriggerTest {
   public void firstCueHonoursShortGracePeriod() {
     List<Integer> cues = cueTimesOutOfRange(5, 60);
 
-    assertEquals(6, (int) cues.get(0));
-    assertEquals(6, cues.get(1) - cues.get(0));
+    assertEquals(5, (int) cues.get(0));
+    assertEquals(5, cues.get(1) - cues.get(0));
   }
 
   @Test
@@ -86,6 +86,6 @@ public class TargetTriggerTest {
     List<Integer> cues = cueTimesOutOfRange(30, 60);
 
     assertEquals(21, (int) cues.get(0));
-    assertEquals(31, cues.get(1) - cues.get(0));
+    assertEquals(30, cues.get(1) - cues.get(0));
   }
 }

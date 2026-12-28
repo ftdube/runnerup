@@ -35,6 +35,12 @@ public class TargetTrigger extends Trigger {
 
   private final int minGraceCount; //
 
+  /** Side of the range that the heart rate is on: below (-1), inside (0) or above (1) */
+  private int outsideDirection = 0;
+
+  /** Step time when the heart rate left the range, or of the last cue if that is later */
+  private double outsideSince = 0;
+
   Scope scope = Scope.STEP;
   private Dimension dimension;
 
@@ -100,8 +106,23 @@ public class TargetTrigger extends Trigger {
       Log.i(getClass().getName(), "inited == false");
       lastTimestamp = time_now;
       initMeasurement(w, time_now);
+      outsideDirection = 0;
+      if (dimension == Dimension.HR) {
+        // Starts the period if the heart rate is already outside
+        isOutsideForGracePeriod(w.get(Scope.CURRENT, dimension), time_now);
+      }
       inited = true;
       return false;
+    }
+
+    if (dimension == Dimension.HR) {
+      double hr_now = w.get(Scope.CURRENT, dimension);
+      if (isOutsideForGracePeriod(hr_now, time_now)) {
+        // The average can still be inside the range, let the cue report the current value.
+        lastVal = hr_now;
+        lastValCnt = cntMeasures;
+        cue(w, time_now);
+      }
     }
 
     if ((time_now - lastTimestamp) < 1.0) {
@@ -129,13 +150,34 @@ public class TargetTrigger extends Trigger {
           graceCount = minGraceCount;
           return false;
         }
-        fire(w);
-        graceCount = minGraceCount;
+        cue(w, time_now);
       }
     } catch (ArithmeticException ex) {
       return false;
     }
     return false;
+  }
+
+  private void cue(Workout w, double time_now) {
+    fire(w);
+    graceCount = minGraceCount;
+    outsideSince = time_now;
+  }
+
+  /**
+   * The moving average lags, so it alone cannot give a cue within the grace period. A heart rate
+   * where every reading was on the same side of the range for the whole period is not noise.
+   */
+  private boolean isOutsideForGracePeriod(double hr_now, double time_now) {
+    // No recent reading is reported as 0
+    int direction = hr_now > 0 ? range.compare(hr_now) : 0;
+    if (direction == 0 || direction != outsideDirection) {
+      outsideDirection = direction;
+      outsideSince = time_now;
+      return false;
+    }
+    // Step time follows the GPS, where updates can be some ms less than a second apart
+    return Math.round(time_now - outsideSince) >= Math.max(1, minGraceCount);
   }
 
   private void addObservation(double val_now) {
