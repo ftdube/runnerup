@@ -15,14 +15,36 @@
   ~  along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
-    <color name="subsectionBg">#212121</color>
-    <color name="colorPrimaryDark">#003366</color>
-    <color name="colorPrimary">#004282</color>
-    <color name="colorAccent">#53B1FC</color>
-    <color name="colorText">#ffffff</color>
-    <color name="colorTextSecondary">#b3ffffff</color>
-
-    <color name="colorPrimaryFab">#0066B7</color>
+    <!-- Material 3 colour roles (dark), generated from the RunnerUp navy #004282 -->
+    <color name="md_theme_primary">#A8C8FF</color>
+    <color name="md_theme_onPrimary">#003062</color>
+    <color name="md_theme_primaryContainer">#004282</color>
+    <color name="md_theme_onPrimaryContainer">#D6E3FF</color>
+    <color name="md_theme_inversePrimary">#2E5FA0</color>
+    <color name="md_theme_secondary">#B7C7E6</color>
+    <color name="md_theme_onSecondary">#21314A</color>
+    <color name="md_theme_secondaryContainer">#3A4A64</color>
+    <color name="md_theme_onSecondaryContainer">#D3E0FB</color>
+    <color name="md_theme_tertiary">#FFB68F</color>
+    <color name="md_theme_onTertiary">#542100</color>
+    <color name="md_theme_tertiaryContainer">#712F00</color>
+    <color name="md_theme_onTertiaryContainer">#FFDBCA</color>
+    <color name="md_theme_error">#FFB4AB</color>
+    <color name="md_theme_onError">#690005</color>
+    <color name="md_theme_errorContainer">#93000A</color>
+    <color name="md_theme_onErrorContainer">#FFDAD6</color>
+    <color name="md_theme_surface">#111318</color>
+    <color name="md_theme_onSurface">#E2E2E8</color>
+    <color name="md_theme_onSurfaceVariant">#C3C6D2</color>
+    <color name="md_theme_inverseOnSurface">#2E3035</color>
+    <color name="md_theme_surfaceBright">#37393E</color>
+    <color name="md_theme_surfaceContainerLowest">#0C0E12</color>
+    <color name="md_theme_surfaceContainerLow">#1A1C20</color>
+    <color name="md_theme_surfaceContainer">#1E2024</color>
+    <color name="md_theme_surfaceContainerHigh">#282A2F</color>
+    <color name="md_theme_surfaceContainerHighest">#333539</color>
+    <color name="md_theme_outline">#8C919B</color>
+    <color name="md_theme_outlineVariant">#424750</color>
 
     <color name="serviceDefault">#003366</color>
     <color name="serviceDropbox">#0D2481</color>
@@ -32,16 +54,16 @@
     <color name="serviceRunningAhead">#336699</color>
     <color name="serviceStrava">#FC4C02</color>
 
-    <color name="stepActive">#ff978e</color>
-    <color name="stepCooldown">#80DEEA</color>
-    <color name="stepRecovery">#DCE775</color>
+    <color name="stepActive">#FFB2BE</color>
+    <color name="stepCooldown">#7ED2EF</color>
+    <color name="stepRecovery">#AAD474</color>
     <color name="stepRepeat">#E0E0E0</color>
     <color name="stepResting">#75D4FF</color>
-    <color name="stepWarmup">#FFB74D</color>
+    <color name="stepWarmup">#FFB77C</color>
 
-    <color name="sportBiking">#FEBC5A</color>
+    <color name="sportBiking">#FDB87D</color>
     <color name="sportOrienteering">#FFB38E</color>
-    <color name="sportRunning">#46FFBE</color>
-    <color name="sportWalking">#ACBFFF</color>
+    <color name="sportRunning">#00DFC4</color>
+    <color name="sportWalking">#AEC6FF</color>
     <color name="sportOther">#FFD95C</color>
 </resources>

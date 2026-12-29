@@ -40,12 +40,12 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -70,17 +70,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.VisualTransformation
@@ -93,14 +90,8 @@ import androidx.compose.ui.unit.sp
 import org.runnerup.R
 import org.runnerup.common.R as CommonR
 
-private val PlainButtonShape = RoundedCornerShape(2.dp)
-
-/** Upper case in the language of the app, as Android views show the text of buttons and tabs. */
-@Composable
-internal fun String.allCaps(): String = uppercase(LocalConfiguration.current.locales[0])
-
 /**
- * The app bar of a screen, with the look of the action bar of the AppCompat theme.
+ * The app bar of a screen, in the RunnerUp navy.
  *
  * It also fills the space behind the status bar.
  */
@@ -112,8 +103,8 @@ internal fun RunnerUpAppBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     Surface(
-        color = RunnerUpTheme.colors.appBar,
-        contentColor = RunnerUpTheme.colors.onAppBar,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         shadowElevation = 4.dp,
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -191,9 +182,6 @@ internal fun OverflowMenu(entries: List<MenuEntry>, tint: Color = LocalContentCo
                             Checkbox(
                                 checked = checked,
                                 onCheckedChange = null,
-                                colors = CheckboxDefaults.colors(
-                                    checkmarkColor = MaterialTheme.colorScheme.surfaceContainer,
-                                ),
                             )
                         }
                     },
@@ -223,7 +211,7 @@ internal fun RunnerUpTabRow(
             TabRowDefaults.SecondaryIndicator(
                 modifier = Modifier.tabIndicatorOffset(selectedIndex),
                 height = 2.dp,
-                color = MaterialTheme.colorScheme.secondary,
+                color = MaterialTheme.colorScheme.primary,
             )
         },
         divider = {},
@@ -238,7 +226,7 @@ internal fun RunnerUpTabRow(
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(
-                    text = title.allCaps(),
+                    text = title,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
@@ -332,33 +320,69 @@ internal fun SettingRow(
 
 @Composable
 internal fun DialogButton(text: String, onClick: () -> Unit) {
-    TextButton(onClick = onClick) {
-        Text(
-            text = text.allCaps(),
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-        )
-    }
+    TextButton(onClick = onClick) { Text(text) }
 }
 
-/** A grey button, with the look of a Button without a style. */
+/** How much a button stands out. */
+internal enum class ButtonStyle {
+    /** The main action of a screen, like Save or Connect. */
+    FILLED,
+
+    /** The other actions. */
+    TONAL,
+
+    /** An action that ends or removes something, like Stop or Delete. */
+    DESTRUCTIVE,
+}
+
+internal val ButtonStyle.containerColor: Color
+    @Composable get() = when (this) {
+        ButtonStyle.FILLED -> MaterialTheme.colorScheme.primary
+        ButtonStyle.TONAL -> MaterialTheme.colorScheme.secondaryContainer
+        ButtonStyle.DESTRUCTIVE -> MaterialTheme.colorScheme.errorContainer
+    }
+
+internal val ButtonStyle.contentColor: Color
+    @Composable get() = when (this) {
+        ButtonStyle.FILLED -> MaterialTheme.colorScheme.onPrimary
+        ButtonStyle.TONAL -> MaterialTheme.colorScheme.onSecondaryContainer
+        ButtonStyle.DESTRUCTIVE -> MaterialTheme.colorScheme.onErrorContainer
+    }
+
 @Composable
-internal fun PlainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Box(
-        contentAlignment = Alignment.Center,
+internal fun ActionButton(
+    text: String,
+    style: ButtonStyle,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    @DrawableRes iconRes: Int? = null,
+    enabled: Boolean = true,
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = style.containerColor,
+            contentColor = style.contentColor,
+        ),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         modifier = modifier
-            .heightIn(min = 48.dp)
-            .padding(horizontal = 4.dp, vertical = 6.dp)
-            .shadow(2.dp, PlainButtonShape)
-            .background(RunnerUpTheme.colors.plainButton, PlainButtonShape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 36.dp)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 4.dp, vertical = 3.dp)
+            .heightIn(min = 48.dp),
     ) {
+        if (iconRes != null) {
+            // Compose does not scale the images, which are only in the mdpi folder
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(end = 8.dp)
+                    .size(24.dp),
+            )
+        }
         Text(
-            text = text.allCaps(),
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 14.sp,
+            text = text,
+            fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
         )
@@ -444,7 +468,7 @@ internal fun UnderlinedTextField(
         singleLine = singleLine,
         minLines = minLines,
         interactionSource = interactionSource,
-        cursorBrush = SolidColor(MaterialTheme.colorScheme.secondary),
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         modifier = modifier,
     ) { innerTextField ->
         TextFieldDefaults.DecorationBox(

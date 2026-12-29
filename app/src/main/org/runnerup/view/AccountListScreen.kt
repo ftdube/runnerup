@@ -126,7 +126,7 @@ fun AccountListScreen(state: AccountListUiState, actions: AccountListScreenActio
                         } else {
                             CommonR.string.Show_disabled_accounts
                         },
-                    ).allCaps(),
+                    ),
                     color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
@@ -162,7 +162,7 @@ private fun AccountRow(
                         CommonR.string.accounts_category_unconnected
                     },
                 ),
-                color = MaterialTheme.colorScheme.secondary,
+                color = MaterialTheme.colorScheme.primary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
@@ -217,7 +217,7 @@ private fun AccountIcon(account: AccountItem) {
 /** A switch with an arrow on it, which the one of Material can not have in its old form. */
 @Composable
 private fun UploadSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    val accent = MaterialTheme.colorScheme.secondary
+    val accent = MaterialTheme.colorScheme.primary
     val offset by animateDpAsState(if (checked) SwitchWidth - ThumbSize else 0.dp)
     Box(
         contentAlignment = Alignment.CenterStart,
@@ -230,7 +230,7 @@ private fun UploadSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
             modifier = Modifier
                 .padding(horizontal = 4.dp)
                 .size(width = SwitchWidth - 8.dp, height = 14.dp)
-                .background((if (checked) accent else Color.White).copy(alpha = 0.3f), CircleShape),
+                .background((if (checked) accent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.3f), CircleShape),
         )
         Image(
             painter = painterResource(R.drawable.switch_upload),

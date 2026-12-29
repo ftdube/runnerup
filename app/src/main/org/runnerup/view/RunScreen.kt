@@ -19,11 +19,7 @@ package org.runnerup.view
 
 import android.content.Context
 import android.os.SystemClock
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -55,20 +51,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.StateFlow
@@ -104,7 +96,6 @@ class RunComposeHost(
 }
 
 internal val CardShape = RoundedCornerShape(7.dp)
-private val ButtonShape = RoundedCornerShape(5.dp)
 
 @Composable
 fun RunScreen(
@@ -125,7 +116,7 @@ fun RunScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(RunnerUpTheme.colors.runBackground)
+            .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.systemBars)
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -201,11 +192,10 @@ fun RunScreen(
                 text = state.countdownText,
                 fontSize = 30.sp,
                 fontWeight = FontWeight.Bold,
-                color = RunnerUpTheme.colors.onRunBackground,
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .clip(CardShape)
-                    .background(RunnerUpTheme.colors.metricCard)
-                    .border(2.dp, RunnerUpTheme.colors.onRunBackground, CardShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainer)
                     .padding(20.dp),
             )
         }
@@ -229,7 +219,7 @@ fun RunScreen(
         if (state.hrDebugVisible) {
             Text(
                 text = state.hrDebugText,
-                color = RunnerUpTheme.colors.onRunBackground,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 12.sp,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -243,14 +233,14 @@ fun RunScreen(
         Row(
             modifier = Modifier.fillMaxWidth(),
         ) {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Lap),
                 iconRes = CommonR.drawable.ic_av_newlap,
-                brush = RunnerUpTheme.colors.actionButton,
+                style = ButtonStyle.TONAL,
                 onClick = onNewLap,
                 modifier = Modifier.weight(1f),
             )
-            GradientButton(
+            ActionButton(
                 text = stringResource(
                     if (state.isPaused) CommonR.string.Resume else CommonR.string.Pause,
                 ),
@@ -259,15 +249,15 @@ fun RunScreen(
                 } else {
                     CommonR.drawable.ic_av_pause
                 },
-                brush = if (state.isPaused) RunnerUpTheme.colors.resumeButton else RunnerUpTheme.colors.actionButton,
+                style = if (state.isPaused) ButtonStyle.FILLED else ButtonStyle.TONAL,
                 onClick = onPauseResume,
                 modifier = Modifier.weight(1f),
             )
         }
-        GradientButton(
+        ActionButton(
             text = stringResource(CommonR.string.Stop),
             iconRes = CommonR.drawable.ic_av_stop,
-            brush = if (state.buttonsLocked) RunnerUpTheme.colors.lockedButton else RunnerUpTheme.colors.stopButton,
+            style = if (state.buttonsLocked) ButtonStyle.TONAL else ButtonStyle.DESTRUCTIVE,
             onClick = onStop,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -281,7 +271,7 @@ private fun RunHeaderText(
 ) {
     Text(
         text = text,
-        color = RunnerUpTheme.colors.onRunBackground,
+        color = MaterialTheme.colorScheme.onSurface,
         fontSize = 15.sp,
         fontStyle = FontStyle.Italic,
         textAlign = TextAlign.End,
@@ -300,12 +290,11 @@ private fun MetricRowCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(RunnerUpTheme.colors.metricCard)
-            .border(2.dp, RunnerUpTheme.colors.onRunBackground, CardShape),
+            .background(MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Text(
             text = title,
-            color = RunnerUpTheme.colors.onRunBackground,
+            color = MaterialTheme.colorScheme.onSurface,
             fontSize = 15.sp,
             fontStyle = FontStyle.Italic,
             modifier = Modifier.padding(start = 10.dp),
@@ -341,7 +330,7 @@ private fun MetricValueText(
 ) {
     Text(
         text = text,
-        color = RunnerUpTheme.colors.onRunBackground,
+        color = MaterialTheme.colorScheme.onSurface,
         fontSize = 20.sp,
         textAlign = TextAlign.End,
         modifier = modifier,
@@ -350,79 +339,45 @@ private fun MetricValueText(
 
 @Composable
 private fun WorkoutStepRow(row: RunWorkoutRowState) {
+    val color = if (row.isCurrent) {
+        MaterialTheme.colorScheme.onSecondaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (row.isCurrent) RunnerUpTheme.colors.runBackground else RunnerUpTheme.colors.stepBackground),
+            .background(
+                if (row.isCurrent) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.background
+                },
+            ),
         horizontalArrangement = Arrangement.Start,
     ) {
         Text(
             text = row.intensity,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = color,
             modifier = Modifier
                 .weight(1f)
                 .padding(start = (row.level * 10).dp),
         )
         Text(
             text = row.durationType,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = color,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = row.durationValue,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = color,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = row.targetPace,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = color,
             modifier = Modifier.weight(1f),
         )
-    }
-}
-
-@Composable
-internal fun GradientButton(
-    text: String,
-    brush: Brush,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    @DrawableRes iconRes: Int? = null,
-    fontSize: TextUnit = 20.sp,
-    enabled: Boolean = true,
-) {
-    Box(
-        modifier = modifier
-            .padding(3.dp)
-            .heightIn(min = 48.dp)
-            .clip(ButtonShape)
-            .background(if (enabled) brush else RunnerUpTheme.colors.disabledButton)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-    ) {
-        Text(
-            text = text.allCaps(),
-            color = if (enabled) {
-                RunnerUpTheme.colors.onRunBackground
-            } else {
-                RunnerUpTheme.colors.onDisabledButton
-            },
-            fontSize = fontSize,
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .align(Alignment.Center)
-                .fillMaxWidth(),
-        )
-        if (iconRes != null) {
-            Image(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                // Compose does not scale the images, which are only in the mdpi folder
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .size(32.dp),
-            )
-        }
     }
 }
 

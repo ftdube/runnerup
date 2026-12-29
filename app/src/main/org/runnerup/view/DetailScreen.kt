@@ -144,8 +144,8 @@ fun DetailScreen(
 @Composable
 private fun DetailAppBar(state: DetailUiState, actions: DetailScreenActions) {
     Surface(
-        color = RunnerUpTheme.colors.appBar,
-        contentColor = RunnerUpTheme.colors.onAppBar,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         shadowElevation = 4.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -161,7 +161,7 @@ private fun DetailAppBar(state: DetailUiState, actions: DetailScreenActions) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_back_white_24dp),
                         contentDescription = stringResource(CommonR.string.Navigate_back),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
                 Text(
@@ -182,7 +182,7 @@ private fun DetailAppBar(state: DetailUiState, actions: DetailScreenActions) {
                         CommonR.string.path_simplification_menu to actions::onSimplify,
                         CommonR.string.Delete_activity to actions::onDelete,
                     ).map { (label, onClick) -> MenuEntry(stringResource(label), onClick = onClick) },
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
 
@@ -222,7 +222,7 @@ private fun AppBarSeparator() {
         modifier = Modifier
             .width(1.dp)
             .height(16.dp)
-            .background(RunnerUpTheme.colors.onAppBar),
+            .background(MaterialTheme.colorScheme.onPrimaryContainer),
     )
 }
 
@@ -447,11 +447,10 @@ private fun UploadTab(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
         item {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Configure_accounts),
-                brush = RunnerUpTheme.colors.actionButton,
+                style = ButtonStyle.TONAL,
                 onClick = actions::onConfigureAccounts,
-                fontSize = 14.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -468,7 +467,7 @@ private fun UploadRow(upload: UploadRowState, actions: DetailScreenActions) {
         Text(
             text = upload.name,
             color = if (upload.hasLink) {
-                MaterialTheme.colorScheme.secondary
+                MaterialTheme.colorScheme.primary
             } else {
                 MaterialTheme.colorScheme.onSurface
             },
@@ -513,41 +512,40 @@ private fun UploadRow(upload: UploadRowState, actions: DetailScreenActions) {
 
 @Composable
 private fun DetailButtons(state: DetailUiState, actions: DetailScreenActions) {
-    val colors = RunnerUpTheme.colors
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)),
     ) {
         if (state.saveMode) {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Resume),
                 iconRes = CommonR.drawable.ic_av_play_arrow,
-                brush = colors.actionButton,
+                style = ButtonStyle.TONAL,
                 onClick = actions::onResumeClick,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         if (state.showUploadButton) {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Upload),
-                brush = colors.actionButton,
+                style = ButtonStyle.TONAL,
                 onClick = actions::onUploadClick,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         if (state.edit) {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Save),
-                brush = colors.resumeButton,
+                style = ButtonStyle.FILLED,
                 onClick = actions::onSaveClick,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         if (state.saveMode) {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Discard),
-                brush = colors.stopButton,
+                style = ButtonStyle.DESTRUCTIVE,
                 onClick = actions::onDiscardClick,
                 modifier = Modifier.fillMaxWidth(),
             )

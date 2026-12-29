@@ -112,8 +112,8 @@ fun HistoryScreen(
             }
             FloatingActionButton(
                 onClick = actions::onAddClick,
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = CircleShape,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
@@ -144,7 +144,7 @@ private fun HistoryRow(item: HistoryItem, formatter: Formatter, onClick: () -> U
         if (item.startsMonth) {
             Text(
                 text = formatter.formatMonth(Date(item.startTime * 1000)),
-                color = MaterialTheme.colorScheme.secondary,
+                color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
             )

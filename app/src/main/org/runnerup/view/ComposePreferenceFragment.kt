@@ -34,7 +34,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -205,7 +204,7 @@ internal fun PreferenceList(
 private fun CategoryRow(row: PreferenceRow) {
     Text(
         text = row.title,
-        color = MaterialTheme.colorScheme.secondary,
+        color = MaterialTheme.colorScheme.primary,
         fontWeight = FontWeight.Medium,
         modifier = Modifier
             .fillMaxWidth()
@@ -271,9 +270,6 @@ private fun PreferenceItem(row: PreferenceRow, onClick: () -> Unit) {
             Checkbox(
                 checked = row.checked,
                 onCheckedChange = null,
-                colors = CheckboxDefaults.colors(
-                    checkmarkColor = MaterialTheme.colorScheme.background,
-                ),
                 modifier = Modifier.padding(start = 22.dp, end = 6.dp),
             )
         }

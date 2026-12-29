@@ -181,37 +181,33 @@ private fun WorkoutRow(name: String, selected: Boolean, onClick: () -> Unit) {
 @Composable
 private fun Buttons(selected: String?, actions: ManageWorkoutsScreenActions) {
     Row {
-        GradientButton(
+        ActionButton(
             text = stringResource(CommonR.string.Share),
-            brush = RunnerUpTheme.colors.actionButton,
+            style = ButtonStyle.TONAL,
             onClick = { selected?.let(actions::onShare) },
             enabled = selected != null,
-            fontSize = 16.sp,
             modifier = Modifier.weight(1f),
         )
-        GradientButton(
+        ActionButton(
             text = stringResource(CommonR.string.Edit),
-            brush = RunnerUpTheme.colors.actionButton,
+            style = ButtonStyle.TONAL,
             onClick = { selected?.let(actions::onEdit) },
             enabled = selected != null,
-            fontSize = 16.sp,
             modifier = Modifier.weight(1f),
         )
     }
     Row {
-        GradientButton(
+        ActionButton(
             text = stringResource(CommonR.string.Create),
-            brush = RunnerUpTheme.colors.resumeButton,
+            style = ButtonStyle.FILLED,
             onClick = actions::onCreateWorkout,
-            fontSize = 16.sp,
             modifier = Modifier.weight(1f),
         )
-        GradientButton(
+        ActionButton(
             text = stringResource(CommonR.string.Delete),
-            brush = RunnerUpTheme.colors.stopButton,
+            style = ButtonStyle.DESTRUCTIVE,
             onClick = { selected?.let(actions::onDelete) },
             enabled = selected != null,
-            fontSize = 16.sp,
             modifier = Modifier.weight(1f),
         )
     }

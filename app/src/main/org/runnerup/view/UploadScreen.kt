@@ -35,7 +35,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
@@ -153,20 +152,22 @@ fun UploadScreen(state: UploadUiState, formatter: Formatter, actions: UploadScre
                 }
             }
             Row {
-                PlainButton(
+                ActionButton(
                     text = stringResource(CommonR.string.Select_all),
+                    style = ButtonStyle.TONAL,
                     onClick = actions::onSelectAll,
                     modifier = Modifier.weight(1f),
                 )
-                PlainButton(
+                ActionButton(
                     text = stringResource(CommonR.string.Clear_all),
+                    style = ButtonStyle.TONAL,
                     onClick = actions::onClearAll,
                     modifier = Modifier.weight(1f),
                 )
             }
-            GradientButton(
+            ActionButton(
                 text = if (state.syncCount > 0) "$syncText (${state.syncCount})" else syncText,
-                brush = RunnerUpTheme.colors.actionButton,
+                style = ButtonStyle.FILLED,
                 onClick = actions::onSync,
                 enabled = state.syncCount > 0,
                 modifier = Modifier.fillMaxWidth(),
@@ -206,9 +207,6 @@ private fun UploadRow(
                 checked = item.checked,
                 onCheckedChange = onCheckedChange,
                 enabled = item.enabled,
-                colors = CheckboxDefaults.colors(
-                    checkmarkColor = MaterialTheme.colorScheme.background,
-                ),
             )
         }
     }

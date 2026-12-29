@@ -14,12 +14,21 @@
   ~  You should have received a copy of the GNU General Public License
   ~  along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
 
+    <!-- For the action bar and the dialogs that are Android views. RunnerUpTheme has the same
+         colours for Compose. -->
     <style name="AppTheme" parent="Theme.AppCompat">
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimaryDark">@color/md_theme_primaryContainer</item>
+        <item name="colorPrimary">@color/md_theme_primaryContainer</item>
+        <item name="colorAccent">@color/md_theme_primary</item>
+        <item name="colorButtonNormal">@color/md_theme_secondaryContainer</item>
+        <item name="android:windowBackground">@color/md_theme_surface</item>
+        <item name="android:colorBackground">@color/md_theme_surface</item>
+        <item name="android:textColorPrimary">@color/md_theme_onSurface</item>
+        <item name="android:textColorSecondary">@color/md_theme_onSurfaceVariant</item>
+        <item name="alertDialogTheme">@style/AppTheme.Dialog</item>
+        <item name="android:alertDialogTheme">@style/AppTheme.Dialog</item>
     </style>
 
     <style name="AppTheme.NoActionBar" parent="AppTheme">
@@ -29,49 +38,21 @@
 
     <style name="MainLayoutTheme" parent="AppTheme.NoActionBar" />
 
-    <style name="ButtonText" parent="Widget.AppCompat.Button.Colored">
-        <item name="android:textColor">@color/btn_text_color</item>
-        <item name="android:layout_margin">3dp</item>
-        <item name="android:textSize">20sp</item>
+    <style name="AppTheme.Dialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/md_theme_primary</item>
+        <item name="android:colorBackground">@color/md_theme_surfaceContainerHigh</item>
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="buttonBarButtonStyle">@style/AppTheme.DialogButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/AppTheme.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/AppTheme.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/AppTheme.DialogButton</item>
+        <item name="android:textColorPrimary">@color/md_theme_onSurface</item>
+        <item name="android:textColorSecondary">@color/md_theme_onSurfaceVariant</item>
     </style>
 
-    <style name="RunHeader" parent="android:Widget.TextView">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textStyle">italic</item>
-    </style>
-
-    <style name="RunInfo" parent="android:Widget.TextView">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:gravity">right</item>
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:textSize">20sp</item>
-    </style>
-
-    <style name="BottomNavigationTabText" tools:ignore="UnusedResources">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/bottom_tabs</item>
-    </style>
-
-    <style name="AppBarStatisticsText">
-        <item name="fontFamily" tools:ignore="NewApi">@string/fontFamily_medium</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@android:color/white</item>
-    </style>
-
-    <style name="ListItem">
-        <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/colorText</item>
-    </style>
-
-    <style name="ListDescription">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/colorTextSecondary</item>
+    <style name="AppTheme.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
     </style>
 
 </resources>
