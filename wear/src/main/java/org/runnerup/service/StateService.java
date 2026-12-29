@@ -21,16 +21,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.util.Log;
-import androidx.annotation.NonNull;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.api.GoogleApiClient;
-import com.google.android.gms.wearable.DataApi;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.gms.wearable.DataClient;
 import com.google.android.gms.wearable.DataEvent;
 import com.google.android.gms.wearable.DataEventBuffer;
 import com.google.android.gms.wearable.DataItem;
 import com.google.android.gms.wearable.DataMap;
 import com.google.android.gms.wearable.DataMapItem;
-import com.google.android.gms.wearable.MessageApi;
+import com.google.android.gms.wearable.MessageClient;
 import com.google.android.gms.wearable.MessageEvent;
 import com.google.android.gms.wearable.Wearable;
 import java.util.Objects;
@@ -41,14 +39,17 @@ import org.runnerup.view.MainActivity;
 import org.runnerup.wear.WearableClient;
 
 public class StateService extends Service
-    implements MessageApi.MessageListener, DataApi.DataListener, ValueModel.ChangeListener<Bundle> {
+    implements MessageClient.OnMessageReceivedListener,
+        DataClient.OnDataChangedListener,
+        ValueModel.ChangeListener<Bundle> {
 
   private static String TAG = "RU:StateService";
   public static final String UPDATE_TIME = "UPDATE_TIME";
 
   private final IBinder mBinder = new LocalBinder();
-  private GoogleApiClient mGoogleApiClient;
-  private WearableClient mDataClient;
+  private MessageClient mMessageClient;
+  private DataClient mDataClient;
+  private WearableClient mWearableClient;
   private String phoneNode;
 
   private Bundle data;
@@ -60,49 +61,37 @@ public class StateService extends Service
   public void onCreate() {
     super.onCreate();
 
-    mDataClient = new WearableClient(getApplicationContext());
-    mGoogleApiClient =
-        new GoogleApiClient.Builder(getApplicationContext())
-            .addConnectionCallbacks(
-                new GoogleApiClient.ConnectionCallbacks() {
-                  @Override
-                  public void onConnected(Bundle connectionHint) {
-                    /* set "our" data */
-                    setData();
+    mWearableClient = new WearableClient(getApplicationContext());
+    mMessageClient = Wearable.getMessageClient(getApplicationContext());
+    mDataClient = Wearable.getDataClient(getApplicationContext());
 
-                    Wearable.MessageApi.addListener(mGoogleApiClient, StateService.this);
-                    Wearable.DataApi.addListener(mGoogleApiClient, StateService.this);
+    Tasks.whenAll(mMessageClient.addListener(this), mDataClient.addListener(this))
+        .addOnCompleteListener(
+            task -> {
+              // onDestroy() was called before the listeners were registered
+              if (mMessageClient == null) return;
 
-                    /* read already existing data */
-                    readData(/* force= */ true);
-                  }
+              if (!task.isSuccessful()) {
+                Log.d(TAG, "Failed to connect: " + task.getException());
+                return;
+              }
 
-                  @Override
-                  public void onConnectionSuspended(int cause) {}
-                })
-            .addOnConnectionFailedListener(
-                new GoogleApiClient.OnConnectionFailedListener() {
-                  @Override
-                  public void onConnectionFailed(@NonNull ConnectionResult result) {}
-                })
-            .addApi(Wearable.API)
-            .build();
-    mGoogleApiClient.connect();
+              /* set "our" data */
+              setData();
+
+              /* read already existing data */
+              readData(/* force= */ true);
+            });
     this.headers.registerChangeListener(this);
 
     Log.d(TAG, "StateService.onCreate()");
   }
 
   private String checkConnection() {
-    if (mGoogleApiClient != null && mGoogleApiClient.isConnected() && phoneNode != null) {
+    if (mMessageClient != null && phoneNode != null) {
       return null;
     }
-    return "mGoogleApiClient="
-        + mGoogleApiClient
-        + ", isConnected="
-        + (mGoogleApiClient != null ? mGoogleApiClient.isConnected() : false)
-        + ", phoneNode="
-        + phoneNode;
+    return "mMessageClient=" + mMessageClient + ", phoneNode=" + phoneNode;
   }
 
   public void readDataIfMissing() {
@@ -111,7 +100,7 @@ public class StateService extends Service
 
   private void readData(boolean force) {
     if (force || phoneNode == null) {
-      mDataClient.readData(
+      mWearableClient.readData(
           Constants.Wear.Path.PHONE_NODE_ID,
           dataItem -> {
             if (dataItem != null) {
@@ -121,7 +110,7 @@ public class StateService extends Service
           });
     }
     if (force || trackerState.get() == null) {
-      mDataClient.readData(
+      mWearableClient.readData(
           Constants.Wear.Path.TRACKER_STATE,
           dataItem -> {
             if (dataItem != null) {
@@ -133,7 +122,7 @@ public class StateService extends Service
           });
     }
     if (force || headers.get() == null) {
-      mDataClient.readData(
+      mWearableClient.readData(
           Constants.Wear.Path.HEADERS,
           dataItem -> {
             if (dataItem != null) {
@@ -147,29 +136,24 @@ public class StateService extends Service
 
   private void setData() {
     /* set our node id */
-    mDataClient.putData(Constants.Wear.Path.WEAR_NODE_ID);
+    mWearableClient.putData(Constants.Wear.Path.WEAR_NODE_ID);
   }
 
   private void clearData() {
     /* delete our node id */
-    mDataClient.deleteData(Constants.Wear.Path.WEAR_NODE_ID);
+    mWearableClient.deleteData(Constants.Wear.Path.WEAR_NODE_ID);
   }
 
   @Override
   public void onDestroy() {
     Log.d(TAG, "StateService.onDestroy()");
     trackerState.clearListeners();
-    if (mGoogleApiClient != null) {
-      if (mGoogleApiClient.isConnected()) {
-        phoneNode = null;
-
-        clearData();
-        Wearable.MessageApi.removeListener(mGoogleApiClient, this);
-        Wearable.DataApi.removeListener(mGoogleApiClient, this);
-      }
-      mGoogleApiClient.disconnect();
-      mGoogleApiClient = null;
-    }
+    phoneNode = null;
+    clearData();
+    mMessageClient.removeListener(this);
+    mDataClient.removeListener(this);
+    mMessageClient = null;
+    mDataClient = null;
 
     super.onDestroy();
   }
@@ -333,8 +317,7 @@ public class StateService extends Service
       return;
     }
 
-    Wearable.MessageApi.sendMessage(
-        mGoogleApiClient, phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_START, null);
+    mMessageClient.sendMessage(phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_START, null);
   }
 
   public void sendPauseResume() {
@@ -345,11 +328,9 @@ public class StateService extends Service
     }
 
     if (getTrackerState() == TrackerState.STARTED) {
-      Wearable.MessageApi.sendMessage(
-          mGoogleApiClient, phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_PAUSE, null);
+      mMessageClient.sendMessage(phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_PAUSE, null);
     } else if (getTrackerState() == TrackerState.PAUSED) {
-      Wearable.MessageApi.sendMessage(
-          mGoogleApiClient, phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_RESUME, null);
+      mMessageClient.sendMessage(phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_RESUME, null);
     }
   }
 
@@ -360,7 +341,6 @@ public class StateService extends Service
       return;
     }
 
-    Wearable.MessageApi.sendMessage(
-        mGoogleApiClient, phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_NEW_LAP, null);
+    mMessageClient.sendMessage(phoneNode, Constants.Wear.Path.MSG_CMD_WORKOUT_NEW_LAP, null);
   }
 }

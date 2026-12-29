@@ -20,16 +20,17 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.util.Pair;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
-import com.google.android.gms.common.api.GoogleApiClient;
-import com.google.android.gms.wearable.DataApi;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.gms.wearable.DataClient;
 import com.google.android.gms.wearable.DataEvent;
 import com.google.android.gms.wearable.DataEventBuffer;
 import com.google.android.gms.wearable.DataMap;
-import com.google.android.gms.wearable.MessageApi;
+import com.google.android.gms.wearable.MessageClient;
 import com.google.android.gms.wearable.MessageEvent;
 import com.google.android.gms.wearable.Wearable;
 import java.util.ArrayList;
@@ -50,25 +51,25 @@ import org.runnerup.workout.Workout;
 import org.runnerup.workout.WorkoutInfo;
 import org.runnerup.workout.WorkoutStepListener;
 
-@SuppressWarnings("deprecation")
 public class TrackerWear extends DefaultTrackerComponent
     implements Constants,
         TrackerComponent,
         WorkoutObserver,
-        MessageApi.MessageListener,
-        DataApi.DataListener,
+        MessageClient.OnMessageReceivedListener,
+        DataClient.OnDataChangedListener,
         WorkoutStepListener,
         ValueModel.ChangeListener<TrackerState> {
 
   public static final String NAME = "WEAR";
   private final Tracker tracker;
   private Context context;
-  private GoogleApiClient mGoogleApiClient;
+  private MessageClient mMessageClient;
+  private DataClient mDataClient;
   private WearableClient mWearableClient;
   private Formatter formatter;
   private String wearNode;
 
-  private final Handler handler = new Handler();
+  private final Handler handler = new Handler(Looper.getMainLooper());
   private Bundle lastCreatedWorkoutEvent;
   private Bundle lastSentWorkoutEvent;
   private boolean mWorkoutSenderRunning = false;
@@ -177,34 +178,31 @@ public class TrackerWear extends DefaultTrackerComponent
 
     tracker.registerTrackerStateListener(this);
     mWearableClient = new WearableClient(context);
-    mGoogleApiClient =
-        new GoogleApiClient.Builder(context)
-            .addConnectionCallbacks(
-                new GoogleApiClient.ConnectionCallbacks() {
-                  @Override
-                  public void onConnected(Bundle connectionHint) {
-                    callback.run(TrackerWear.this, ResultCode.RESULT_OK);
+    final MessageClient messageClient = Wearable.getMessageClient(context);
+    final DataClient dataClient = Wearable.getDataClient(context);
+    mMessageClient = messageClient;
+    mDataClient = dataClient;
 
-                    /* set "our" data */
-                    setData();
+    Tasks.whenAll(messageClient.addListener(this), dataClient.addListener(this))
+        .addOnCompleteListener(
+            task -> {
+              // onEnd() was called before the listeners were registered
+              if (mMessageClient != messageClient) return;
 
-                    Wearable.MessageApi.addListener(mGoogleApiClient, TrackerWear.this);
-                    Wearable.DataApi.addListener(mGoogleApiClient, TrackerWear.this);
+              if (!task.isSuccessful()) {
+                Log.d(getName(), "Failed to connect: " + task.getException());
+                callback.run(TrackerWear.this, ResultCode.RESULT_ERROR);
+                return;
+              }
 
-                    /* read already existing data */
-                    readData();
+              callback.run(TrackerWear.this, ResultCode.RESULT_OK);
 
-                    /* get info about connected nodes in background */
-                  }
+              /* set "our" data */
+              setData();
 
-                  @Override
-                  public void onConnectionSuspended(int cause) {}
-                })
-            .addOnConnectionFailedListener(
-                result -> callback.run(TrackerWear.this, ResultCode.RESULT_ERROR))
-            .addApi(Wearable.API)
-            .build();
-    mGoogleApiClient.connect();
+              /* read already existing data */
+              readData();
+            });
     return ResultCode.RESULT_PENDING;
   }
 
@@ -345,8 +343,7 @@ public class TrackerWear extends DefaultTrackerComponent
     }
 
     if (lastCreatedWorkoutEvent != null) {
-      Wearable.MessageApi.sendMessage(
-          mGoogleApiClient,
+      mMessageClient.sendMessage(
           wearNode,
           Wear.Path.MSG_WORKOUT_EVENT,
           DataMap.fromBundle(lastCreatedWorkoutEvent).toByteArray());
@@ -427,11 +424,7 @@ public class TrackerWear extends DefaultTrackerComponent
 
   @Override
   public boolean isConnected() {
-    if (mGoogleApiClient == null) return false;
-
-    if (!mGoogleApiClient.isConnected()) return false;
-
-    return wearNode != null;
+    return mMessageClient != null && wearNode != null;
   }
 
   @Override
@@ -457,17 +450,14 @@ public class TrackerWear extends DefaultTrackerComponent
 
   @Override
   public ResultCode onEnd(Callback callback, Context context) {
-    if (mGoogleApiClient != null) {
-      if (mGoogleApiClient.isConnected()) {
-        clearData(true);
-        wearNode = null;
+    if (mMessageClient != null) {
+      clearData(true);
+      wearNode = null;
 
-        Wearable.MessageApi.removeListener(mGoogleApiClient, this);
-        Wearable.DataApi.removeListener(mGoogleApiClient, this);
-        // connectedNodes.clear();
-      }
-      mGoogleApiClient.disconnect();
-      mGoogleApiClient = null;
+      mMessageClient.removeListener(this);
+      mDataClient.removeListener(this);
+      mMessageClient = null;
+      mDataClient = null;
     }
     if (mWearableClient != null) {
       mWearableClient = null;
