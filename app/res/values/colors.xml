@@ -61,6 +61,18 @@
     <color name="stepResting">#75D4FF</color>
     <color name="stepWarmup">#FFB77C</color>
 
+    <!-- The card of the current step, with its text -->
+    <color name="stepActiveContainer">#792D3E</color>
+    <color name="stepOnActiveContainer">#FFD9DE</color>
+    <color name="stepCooldownContainer">#004E60</color>
+    <color name="stepOnCooldownContainer">#B5EBFF</color>
+    <color name="stepRecoveryContainer">#354E0A</color>
+    <color name="stepOnRecoveryContainer">#C5F08D</color>
+    <color name="stepRestingContainer">#004C69</color>
+    <color name="stepOnRestingContainer">#C2E8FF</color>
+    <color name="stepWarmupContainer">#6B3B04</color>
+    <color name="stepOnWarmupContainer">#FFDCC2</color>
+
     <color name="sportBiking">#FDB87D</color>
     <color name="sportOrienteering">#FFB38E</color>
     <color name="sportRunning">#00DFC4</color>
