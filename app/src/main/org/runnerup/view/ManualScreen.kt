@@ -122,8 +122,8 @@ fun ManualScreen(state: ManualUiState, formatter: Formatter, actions: ManualScre
         ) {
             TextButton(onClick = actions::onSave) {
                 Text(
-                    text = stringResource(CommonR.string.Save).allCaps(),
-                    color = RunnerUpTheme.colors.onAppBar,
+                    text = stringResource(CommonR.string.Save),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                 )

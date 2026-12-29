@@ -59,7 +59,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -166,8 +165,8 @@ fun StartScreen(
             if (state.startButtonVisible) {
                 FloatingActionButton(
                     onClick = actions.onStartWorkout,
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = Color.White,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     shape = CircleShape,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
@@ -193,7 +192,7 @@ private fun SportToolbar(
     val selectedLabel = sports.getOrElse(selectedIndex) { "" }
 
     Surface(
-        color = RunnerUpTheme.colors.appBar,
+        color = MaterialTheme.colorScheme.primaryContainer,
         shadowElevation = 4.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -211,7 +210,7 @@ private fun SportToolbar(
             ) {
                 Text(
                     text = selectedLabel,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Medium,
                 )
@@ -219,7 +218,7 @@ private fun SportToolbar(
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_drop_down_white_24dp),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
             DropdownMenu(
@@ -593,7 +592,7 @@ private fun AdvancedTabContent(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface),
+                .background(MaterialTheme.colorScheme.surfaceContainerLow),
             contentPadding = PaddingValues(
                 start = margin,
                 top = margin,
@@ -647,7 +646,7 @@ private fun StartStatusBar(
     onGpsEnableClick: () -> Unit,
 ) {
     Surface(
-        color = RunnerUpTheme.colors.statusBar,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onToggleDetails),
@@ -771,8 +770,8 @@ private fun StartStatusBar(
             if (buttonText != null) {
                 TextButton(onClick = onGpsEnableClick) {
                     Text(
-                        text = buttonText.uppercase(Locale.forLanguageTag(androidx.compose.ui.platform.LocalLocale.current.toLanguageTag())),
-                        color = MaterialTheme.colorScheme.secondary,
+                        text = buttonText,
+                        color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium,
                     )
                 }

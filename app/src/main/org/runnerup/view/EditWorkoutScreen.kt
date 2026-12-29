@@ -32,7 +32,7 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,7 +41,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
@@ -116,7 +115,7 @@ fun EditWorkoutScreen(state: EditWorkoutUiState, actions: EditWorkoutScreenActio
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SignButton(
                         sign = stringResource(R.string._sign_minus),
-                        brush = RunnerUpTheme.colors.stopButton,
+                        style = ButtonStyle.DESTRUCTIVE,
                         onClick = { actions.onDeleteStep(step) },
                     )
                     StepRow(
@@ -127,44 +126,44 @@ fun EditWorkoutScreen(state: EditWorkoutUiState, actions: EditWorkoutScreenActio
                     )
                     SignButton(
                         sign = stringResource(R.string._sign_plus),
-                        brush = RunnerUpTheme.colors.resumeButton,
+                        style = ButtonStyle.FILLED,
                         onClick = { actions.onAddStepAfter(step) },
                     )
                 }
             }
         }
         Row {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Add_step),
-                brush = RunnerUpTheme.colors.actionButton,
+                style = ButtonStyle.TONAL,
                 onClick = actions::onAddStep,
                 modifier = Modifier.weight(1f),
             )
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Add_repeat),
-                brush = RunnerUpTheme.colors.actionButton,
+                style = ButtonStyle.TONAL,
                 onClick = actions::onAddRepeat,
                 modifier = Modifier.weight(1f),
             )
         }
         Row {
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Save),
-                brush = RunnerUpTheme.colors.resumeButton,
+                style = ButtonStyle.FILLED,
                 onClick = actions::onSave,
                 modifier = Modifier.weight(1f),
             )
             if (state.isExisting) {
-                GradientButton(
+                ActionButton(
                     text = stringResource(CommonR.string.Rename),
-                    brush = RunnerUpTheme.colors.actionButton,
+                    style = ButtonStyle.TONAL,
                     onClick = actions::onRename,
                     modifier = Modifier.weight(1f),
                 )
             } else {
-                GradientButton(
+                ActionButton(
                     text = stringResource(CommonR.string.Discard),
-                    brush = RunnerUpTheme.colors.stopButton,
+                    style = ButtonStyle.DESTRUCTIVE,
                     onClick = actions::onDiscard,
                     modifier = Modifier.weight(1f),
                 )
@@ -174,18 +173,18 @@ fun EditWorkoutScreen(state: EditWorkoutUiState, actions: EditWorkoutScreenActio
 }
 
 @Composable
-private fun SignButton(sign: String, brush: Brush, onClick: () -> Unit) {
+private fun SignButton(sign: String, style: ButtonStyle, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(32.dp)
-            .clip(RoundedCornerShape(5.dp))
-            .background(brush)
+            .clip(CircleShape)
+            .background(style.containerColor)
             .clickable(role = Role.Button, onClick = onClick),
     ) {
         Text(
             text = sign,
-            color = RunnerUpTheme.colors.onRunBackground,
+            color = style.contentColor,
             fontWeight = FontWeight.Bold,
         )
     }

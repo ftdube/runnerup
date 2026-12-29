@@ -123,7 +123,7 @@ fun MainScreen(pager: ViewPager2, selectedPage: Int, onPageSelected: (Int) -> Un
                 .weight(1f)
                 .fillMaxWidth(),
         )
-        Surface {
+        Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

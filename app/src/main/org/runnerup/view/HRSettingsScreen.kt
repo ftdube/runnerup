@@ -20,7 +20,6 @@ package org.runnerup.view
 import android.content.Context
 import android.view.View
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -157,14 +156,14 @@ fun HRSettingsScreen(state: HRSettingsUiState, actions: HRSettingsScreenActions,
                         .clearAndSetSemantics {},
                 )
             }
-            GradientButton(
+            ActionButton(
                 text = stringResource(CommonR.string.Scan),
-                brush = RunnerUpTheme.colors.actionButton,
+                style = ButtonStyle.TONAL,
                 onClick = actions::onScan,
                 enabled = state.scanEnabled,
                 modifier = Modifier.fillMaxWidth(),
             )
-            GradientButton(
+            ActionButton(
                 text = stringResource(
                     when (state.connection) {
                         HRConnection.DISCONNECTED -> CommonR.string.Connect
@@ -172,7 +171,7 @@ fun HRSettingsScreen(state: HRSettingsUiState, actions: HRSettingsScreenActions,
                         HRConnection.CONNECTED -> CommonR.string.Disconnect
                     },
                 ),
-                brush = RunnerUpTheme.colors.resumeButton,
+                style = ButtonStyle.FILLED,
                 onClick = actions::onConnect,
                 enabled = state.connectEnabled,
                 modifier = Modifier.fillMaxWidth(),
@@ -183,7 +182,7 @@ fun HRSettingsScreen(state: HRSettingsUiState, actions: HRSettingsScreenActions,
 
 @Composable
 private fun DeviceCard(state: HRSettingsUiState) {
-    val color = RunnerUpTheme.colors.onRunBackground
+    val color = MaterialTheme.colorScheme.onSurface
     Column(modifier = Modifier.padding(start = 8.dp, top = 8.dp, end = 8.dp)) {
         Row(modifier = Modifier.padding(horizontal = 8.dp)) {
             Text(
@@ -206,8 +205,7 @@ private fun DeviceCard(state: HRSettingsUiState) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(CardShape)
-                .background(RunnerUpTheme.colors.metricCard)
-                .border(2.dp, color, CardShape)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
                 // The space above was an empty title
                 .padding(start = 10.dp, top = 22.dp, end = 10.dp, bottom = 2.dp),
         ) {

@@ -17,146 +17,80 @@
 
 package org.runnerup.view
 
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ripple.RippleAlpha
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RippleConfiguration
-import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.runnerup.R
 
-/** Colours that have no role in the Material colour scheme. */
-@Immutable
-data class RunnerUpColors(
-    val appBar: Color,
-    val onAppBar: Color,
-    val statusBar: Color,
-    val runBackground: Color,
-    val onRunBackground: Color,
-    val stepBackground: Color,
-    val metricCard: Brush,
-    val actionButton: Brush,
-    val resumeButton: Brush,
-    val stopButton: Brush,
-    val lockedButton: Brush,
-    val disabledButton: Brush,
-    val onDisabledButton: Color,
-    val plainButton: Color,
-)
-
-private val DarkRunnerUpColors = RunnerUpColors(
-    appBar = Color(0xFF004282),
-    onAppBar = Color.White,
-    statusBar = Color(0xFF424242),
-    runBackground = Color(0xFF303030),
-    onRunBackground = Color.White,
-    stepBackground = Color.Black,
-    metricCard = Brush.linearGradient(
-        colors = listOf(Color(0xDD000000), Color(0xDD2ECCFA)),
-        start = Offset(Float.POSITIVE_INFINITY, 0f),
-        end = Offset(0f, Float.POSITIVE_INFINITY),
-    ),
-    actionButton = Brush.verticalGradient(listOf(Color(0xFF113366), Color(0xFF001122))),
-    resumeButton = Brush.verticalGradient(listOf(Color(0xFF7FB883), Color(0xFF1B5934))),
-    stopButton = Brush.verticalGradient(listOf(Color(0xFFAB5671), Color(0xFFAB373A))),
-    lockedButton = Brush.verticalGradient(listOf(Color(0xFF555555), Color(0xFF222222))),
-    disabledButton = Brush.verticalGradient(listOf(Color(0xFF777777), Color(0xFF171717))),
-    onDisabledButton = Color(0xFF9D9FA2),
-    plainButton = Color(0xFF5A595B),
-)
-
-// The sizes of menus and dialogs, in that order
-private val RunnerUpShapes = Shapes(
-    extraSmall = RoundedCornerShape(2.dp),
-    extraLarge = RoundedCornerShape(2.dp),
-)
-
-// Dialog titles, and text without a style, look the same as in the Android views
+// Text without a style
 private val RunnerUpTypography = Typography(
-    headlineSmall = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Medium),
     bodyLarge = TextStyle(
         fontSize = 14.sp,
         platformStyle = PlatformTextStyle(includeFontPadding = true),
     ),
 )
 
-// A touched item turns lighter, as in the dark AppCompat theme
-private const val HighlightAlpha = 0.25f
-
-@OptIn(ExperimentalMaterial3Api::class)
-private val RunnerUpRipple = RippleConfiguration(
-    color = Color.White,
-    rippleAlpha = RippleAlpha(
-        draggedAlpha = HighlightAlpha,
-        focusedAlpha = HighlightAlpha,
-        hoveredAlpha = HighlightAlpha / 2,
-        pressedAlpha = HighlightAlpha,
-    ),
+/**
+ * The colours of the app, from the RunnerUp navy.
+ *
+ * They are resources, as the dialogs that are still Android views use them too. The app bar has the
+ * navy itself, `primaryContainer`.
+ */
+@Composable
+private fun runnerUpDarkColorScheme() = darkColorScheme(
+    primary = colorResource(R.color.md_theme_primary),
+    onPrimary = colorResource(R.color.md_theme_onPrimary),
+    primaryContainer = colorResource(R.color.md_theme_primaryContainer),
+    onPrimaryContainer = colorResource(R.color.md_theme_onPrimaryContainer),
+    inversePrimary = colorResource(R.color.md_theme_inversePrimary),
+    secondary = colorResource(R.color.md_theme_secondary),
+    onSecondary = colorResource(R.color.md_theme_onSecondary),
+    secondaryContainer = colorResource(R.color.md_theme_secondaryContainer),
+    onSecondaryContainer = colorResource(R.color.md_theme_onSecondaryContainer),
+    tertiary = colorResource(R.color.md_theme_tertiary),
+    onTertiary = colorResource(R.color.md_theme_onTertiary),
+    tertiaryContainer = colorResource(R.color.md_theme_tertiaryContainer),
+    onTertiaryContainer = colorResource(R.color.md_theme_onTertiaryContainer),
+    error = colorResource(R.color.md_theme_error),
+    onError = colorResource(R.color.md_theme_onError),
+    errorContainer = colorResource(R.color.md_theme_errorContainer),
+    onErrorContainer = colorResource(R.color.md_theme_onErrorContainer),
+    background = colorResource(R.color.md_theme_surface),
+    onBackground = colorResource(R.color.md_theme_onSurface),
+    surface = colorResource(R.color.md_theme_surface),
+    onSurface = colorResource(R.color.md_theme_onSurface),
+    surfaceVariant = colorResource(R.color.md_theme_outlineVariant),
+    onSurfaceVariant = colorResource(R.color.md_theme_onSurfaceVariant),
+    surfaceTint = colorResource(R.color.md_theme_primary),
+    inverseSurface = colorResource(R.color.md_theme_onSurface),
+    inverseOnSurface = colorResource(R.color.md_theme_inverseOnSurface),
+    outline = colorResource(R.color.md_theme_outline),
+    outlineVariant = colorResource(R.color.md_theme_outlineVariant),
+    surfaceBright = colorResource(R.color.md_theme_surfaceBright),
+    surfaceDim = colorResource(R.color.md_theme_surface),
+    surfaceContainerLowest = colorResource(R.color.md_theme_surfaceContainerLowest),
+    surfaceContainerLow = colorResource(R.color.md_theme_surfaceContainerLow),
+    surfaceContainer = colorResource(R.color.md_theme_surfaceContainer),
+    surfaceContainerHigh = colorResource(R.color.md_theme_surfaceContainerHigh),
+    surfaceContainerHighest = colorResource(R.color.md_theme_surfaceContainerHighest),
 )
 
-private val LocalRunnerUpColors = staticCompositionLocalOf { DarkRunnerUpColors }
-
-object RunnerUpTheme {
-    val colors: RunnerUpColors
-        @Composable get() = LocalRunnerUpColors.current
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RunnerUpTheme(content: @Composable () -> Unit) {
-    // Same as the AppCompat theme of the screens that are not in Compose
-    val accent = colorResource(R.color.colorAccent)
-    val dialog = Color(0xFF424242)
-    val colorScheme = darkColorScheme(
-        primary = accent,
-        onPrimary = Color.Black,
-        primaryContainer = colorResource(R.color.colorPrimaryFab),
-        onPrimaryContainer = Color.White,
-        secondary = accent,
-        onSecondary = Color.Black,
-        background = Color(0xFF303030),
-        onBackground = colorResource(R.color.colorText),
-        surface = colorResource(R.color.subsectionBg),
-        onSurface = colorResource(R.color.colorText),
-        surfaceVariant = colorResource(R.color.subsectionBg),
-        onSurfaceVariant = colorResource(R.color.colorTextSecondary),
-        // The background of menus
-        surfaceContainer = Color(0xFF303030),
-        surfaceContainerHigh = dialog,
-        surfaceContainerHighest = dialog,
-        outlineVariant = Color(0x1FFFFFFF),
-        error = Color(0xFFAB373A),
-        onError = Color.White,
-    )
-
-    CompositionLocalProvider(LocalRunnerUpColors provides DarkRunnerUpColors) {
-        MaterialTheme(
-            colorScheme = colorScheme,
-            shapes = RunnerUpShapes,
-            typography = RunnerUpTypography,
-        ) {
-            CompositionLocalProvider(
-                LocalContentColor provides colorScheme.onBackground,
-                LocalRippleConfiguration provides RunnerUpRipple,
-                content = content,
-            )
-        }
+    MaterialTheme(
+        colorScheme = runnerUpDarkColorScheme(),
+        typography = RunnerUpTypography,
+    ) {
+        CompositionLocalProvider(
+            LocalContentColor provides MaterialTheme.colorScheme.onBackground,
+            content = content,
+        )
     }
 }

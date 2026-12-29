@@ -262,31 +262,31 @@ private fun CheckRow(
 
 @Composable
 private fun Buttons(state: AccountUiState, actions: AccountScreenActions) {
-    GradientButton(
+    ActionButton(
         text = stringResource(CommonR.string.Disconnect),
-        brush = RunnerUpTheme.colors.stopButton,
+        style = ButtonStyle.DESTRUCTIVE,
         onClick = actions::onDisconnect,
         modifier = Modifier.fillMaxWidth(),
     )
     if (state.automaticUpload != null) {
-        GradientButton(
+        ActionButton(
             text = stringResource(CommonR.string.Upload),
-            brush = RunnerUpTheme.colors.actionButton,
+            style = ButtonStyle.TONAL,
             onClick = actions::onUpload,
             modifier = Modifier.fillMaxWidth(),
         )
     }
     if (state.canDownload) {
-        GradientButton(
+        ActionButton(
             text = stringResource(CommonR.string.Download),
-            brush = RunnerUpTheme.colors.actionButton,
+            style = ButtonStyle.TONAL,
             onClick = actions::onDownload,
             modifier = Modifier.fillMaxWidth(),
         )
     }
-    GradientButton(
+    ActionButton(
         text = stringResource(CommonR.string.OK),
-        brush = RunnerUpTheme.colors.resumeButton,
+        style = ButtonStyle.FILLED,
         onClick = actions::onOk,
         modifier = Modifier.fillMaxWidth(),
     )

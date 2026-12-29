@@ -162,7 +162,7 @@ public enum Sport {
       case DB.ACTIVITY.SPORT_OTHER:
         return R.color.sportOther;
       default:
-        return R.color.colorText;
+        return R.color.md_theme_onSurface;
     }
   }
 
