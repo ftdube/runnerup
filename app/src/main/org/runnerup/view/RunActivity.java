@@ -35,7 +35,6 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 import android.view.KeyEvent;
-import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.TextView;
@@ -52,17 +51,19 @@ import androidx.core.view.WindowCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Timer;
 import java.util.TimerTask;
 import org.runnerup.BuildConfig;
 import org.runnerup.R;
 import org.runnerup.common.tracker.TrackerState;
+import org.runnerup.common.util.Constants;
+import org.runnerup.db.DBHelper;
 import org.runnerup.tracker.Tracker;
 import org.runnerup.tracker.component.TrackerHRM;
 import org.runnerup.util.Formatter;
 import org.runnerup.util.TickListener;
 import org.runnerup.workout.Scope;
+import org.runnerup.workout.Sport;
 import org.runnerup.workout.Workout;
 
 public class RunActivity extends AppCompatActivity implements TickListener {
@@ -79,7 +80,6 @@ public class RunActivity extends AppCompatActivity implements TickListener {
           result -> handleActivityResult(1, result.getResultCode(), result.getData()));
 
   private RunViewModel viewModel = null;
-  private TextView countdownProxyView = null;
   private TextView hrDebugProxyView = null;
   private Formatter formatter = null;
   private boolean lockButtons = false;
@@ -102,10 +102,7 @@ public class RunActivity extends AppCompatActivity implements TickListener {
 
     formatter = new Formatter(this);
     viewModel = new ViewModelProvider(this).get(RunViewModel.class);
-    viewModel.setVelocityLabel(formatter.formatVelocityLabel());
-
-    countdownProxyView = new TextView(this);
-    countdownProxyView.setVisibility(View.INVISIBLE);
+    viewModel.setVelocity(formatter.formatVelocityLabel(), formatter.getVelocityUnit());
 
     final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
     final Resources res = this.getResources();
@@ -132,6 +129,7 @@ public class RunActivity extends AppCompatActivity implements TickListener {
             this::onNewLapClick,
             this::onPauseButtonClick,
             this::onStopButtonClick,
+            this::setButtonsLocked,
             this::onScreenTap);
     setContentView(composeHost.getComposeView());
 
@@ -160,6 +158,11 @@ public class RunActivity extends AppCompatActivity implements TickListener {
     }
   }
 
+  private void setButtonsLocked(boolean locked) {
+    buttonsLocked = locked;
+    viewModel.setButtonsLocked(locked);
+  }
+
   private void onScreenTap(long time) {
     if (!lockButtons) {
       return;
@@ -167,11 +170,10 @@ public class RunActivity extends AppCompatActivity implements TickListener {
     // Check circular buffer for mTapArray.length+1 tap events within time
     final int maxTapTime = 1000;
     if (mTapArray[mTapIndex] != 0 && time - mTapArray[mTapIndex] < maxTapTime) {
-      buttonsLocked = !buttonsLocked;
+      setButtonsLocked(!buttonsLocked);
       Arrays.fill(mTapArray, 0);
       // set index so next tap is not message
       mTapIndex = 1;
-      viewModel.setButtonsLocked(buttonsLocked);
     } else {
       if (mTapIndex == 0) {
         Toast.makeText(
@@ -233,15 +235,7 @@ public class RunActivity extends AppCompatActivity implements TickListener {
       return;
     }
 
-    {
-      /*
-       * Countdown view can't be bound until RunActivity is started
-       *   since it's not created until then
-       */
-      HashMap<String, Object> bindValues = new HashMap<>();
-      bindValues.put(Workout.KEY_COUNTER_VIEW, countdownProxyView);
-      workout.onBind(workout, bindValues);
-    }
+    viewModel.setSport(Sport.textOf(getResources(), workout.getSport()));
 
     startTimer();
 
@@ -377,25 +371,13 @@ public class RunActivity extends AppCompatActivity implements TickListener {
   }
 
   private void onPauseButtonClick() {
-    if (buttonsLocked) {
-      Toast.makeText(
-              getApplicationContext(),
-              getResources().getString(org.runnerup.common.R.string.Lock_activity_buttons_message),
-              Toast.LENGTH_SHORT)
-          .show();
-    } else {
+    if (!buttonsLocked) {
       togglePause();
     }
   }
 
   private void onStopButtonClick() {
-    if (buttonsLocked) {
-      Toast.makeText(
-              getApplicationContext(),
-              getResources().getString(org.runnerup.common.R.string.Lock_activity_buttons_message),
-              Toast.LENGTH_SHORT)
-          .show();
-    } else {
+    if (!buttonsLocked) {
       doStop();
     }
   }
@@ -473,11 +455,13 @@ public class RunActivity extends AppCompatActivity implements TickListener {
       mTracker.setHrDebug(hrDebugProxyView);
       hrDebug = hrDebugProxyView.getText().toString();
     }
-    String countdown =
-        countdownProxyView.getVisibility() == View.VISIBLE
-            ? countdownProxyView.getText().toString()
-            : null;
-    viewModel.updateWorkout(workout, formatter, getResources(), showHr, countdown, hrDebug);
+    viewModel.updateWorkout(workout, formatter, getResources(), showHr, hrDebug);
+    viewModel.updateHistory(
+        DBHelper.getReadableDatabase(this),
+        mTracker.getActivityId(),
+        workout.getWorkoutType() == Constants.WORKOUT_TYPE.BASIC,
+        formatter,
+        getResources());
   }
 
   private boolean mIsBound = false;

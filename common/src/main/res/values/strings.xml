@@ -400,4 +400,21 @@
     <string name="import_error_invalid_database">Selected file is not a valid RunnerUp database!</string>
     <string name="Navigate_back">Back</string>
     <string name="More_options">More options</string>
+
+    <!-- Recording screen -->
+    <string name="Paused">Paused</string>
+    <string name="Lock">Lock</string>
+    <string name="Unlock">Unlock</string>
+    <string name="Hold_to_unlock">Hold to unlock</string>
+    <!-- The step and its repetition, such as "Active, 2 of 3" -->
+    <string name="step_repetition">%1$s, %2$d of %3$d</string>
+    <!-- After the remaining time or distance of the step -->
+    <string name="to_go">to go</string>
+    <string name="Next_step">Next</string>
+    <string name="Show_all_steps">Show all steps</string>
+    <string name="Workout_steps">Workout steps</string>
+    <string name="Route">Route</string>
+    <string name="Previous_laps">Previous laps</string>
+    <!-- Unit of the heart rate, beats per minute -->
+    <string name="metrics_heartrate_unit">bpm</string>
 </resources>

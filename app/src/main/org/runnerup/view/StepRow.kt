@@ -139,7 +139,7 @@ private fun formatTarget(step: Step, formatter: Formatter): String? {
 }
 
 @DrawableRes
-private fun getIcon(intensity: Intensity): Int = when (intensity) {
+internal fun getIcon(intensity: Intensity): Int = when (intensity) {
     Intensity.ACTIVE -> R.drawable.step_active
     Intensity.RESTING -> R.drawable.step_resting
     Intensity.WARMUP -> R.drawable.step_warmup
@@ -149,7 +149,7 @@ private fun getIcon(intensity: Intensity): Int = when (intensity) {
 }
 
 @ColorRes
-private fun getColor(intensity: Intensity): Int = when (intensity) {
+internal fun getColor(intensity: Intensity): Int = when (intensity) {
     Intensity.ACTIVE -> R.color.stepActive
     Intensity.RESTING -> R.color.stepResting
     Intensity.WARMUP -> R.color.stepWarmup
